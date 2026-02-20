@@ -1,4 +1,22 @@
 services:
+   postgres:
+      image: postgres:16-alpine
+      environment:
+         POSTGRES_DB: cherry
+         POSTGRES_USER: cherry_user
+         POSTGRES_PASSWORD: cherry_pass
+      ports:
+         - '5432:5432'
+      volumes:
+         - postgres_data:/var/lib/postgresql/data
+      networks:
+         - app-network
+      healthcheck:
+         test: ["CMD-SHELL", "pg_isready -U cherry_user -d cherry"]
+         interval: 5s
+         timeout: 5s
+         retries: 5
+
    backend-service:
       build:
          context: ./service
@@ -6,11 +24,14 @@ services:
       environment:
          APPLICATION_ENVIRONMENT: production
          DATABASE_MIGRATION_MODE: ${DATABASE_MIGRATION_MODE}
-         DATABASE_URL: ${DATABASE_URL}
-         DATABASE_USERNAME: ${DATABASE_USERNAME}
-         DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+         DATABASE_URL: jdbc:postgresql://postgres:5432/cherry
+         DATABASE_USERNAME: cherry_user
+         DATABASE_PASSWORD: cherry_pass
       ports:
          - '8080:8080'
+      depends_on:
+         postgres:
+            condition: service_healthy
       networks:
          - app-network
 
