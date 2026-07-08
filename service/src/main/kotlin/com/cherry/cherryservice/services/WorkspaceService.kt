@@ -80,6 +80,10 @@ class WorkspaceService(
         testCase.title = updateDTO.title
         testCase.description = Tools.sanitize(updateDTO.description)
         testCase.testInstructions = Tools.sanitize(updateDTO.testInstructions)
+        testCase.preconditions = Tools.sanitize(updateDTO.preconditions)
+        testCase.postconditions = Tools.sanitize(updateDTO.postconditions)
+        testCase.expectedResult = Tools.sanitize(updateDTO.expectedResult)
+        testCase.actualResult = Tools.sanitize(updateDTO.actualResult)
         testCaseRepository.save(testCase)
 
         // wipe property values and recreate from update request
@@ -102,6 +106,10 @@ class WorkspaceService(
             title = testCase.title,
             description = Tools.sanitize(testCase.description),
             testInstructions = Tools.sanitize(testCase.testInstructions),
+            preconditions = Tools.sanitize(testCase.preconditions),
+            postconditions = Tools.sanitize(testCase.postconditions),
+            expectedResult = Tools.sanitize(testCase.expectedResult),
+            actualResult = Tools.sanitize(testCase.actualResult),
         )
         testCaseRepository.save(newTestCaseModel)
 
@@ -291,7 +299,8 @@ class WorkspaceService(
                 title = testCaseModel.title,
                 description = testCaseModel.description,
                 testInstructions = testCaseModel.testInstructions,
-                notes = null
+                notes = null,
+                actualResult = testCaseModel.actualResult
             )
             testCaseRunRepository.save(newTestCaseRun)
         }
@@ -368,6 +377,7 @@ class WorkspaceService(
 
         testCaseRun.status = updateDTO.status
         testCaseRun.notes = updateDTO.notes
+        testCaseRun.actualResult = updateDTO.actualResult
         testCaseRunRepository.save(testCaseRun)
 
         val testRun = testCaseRun.testRun

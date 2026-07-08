@@ -475,6 +475,105 @@ class WorkspaceControllerTests {
     }
 
     @Test
+    fun `should create test case with preconditions postconditions and results`() {
+        val project = createProject()
+        val properties = getProperties()
+        val propertyValues = mutableMapOf<UUID, String>()
+        for (property in properties) {
+            if (property.isRequired) {
+                propertyValues[property.propertyConfigurationID] = property.defaultValue!!
+            }
+        }
+
+        val testCase = CreateTestCaseDTO(
+            title = "Login Test",
+            description = "Verify login flow",
+            testInstructions = "1. Open login page\n2. Enter credentials",
+            preconditions = "User account must exist",
+            postconditions = "User is redirected to dashboard",
+            expectedResult = "Login succeeds and dashboard is shown",
+            actualResult = "Not yet executed",
+            propertyValues = propertyValues
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/test-cases/${project.projectShortCode}")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(testCase)))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.status").value("SUCCESS"))
+
+        val resultTestCase = getTestCases(project.projectShortCode).first { it.title == testCase.title }
+        assertEquals(testCase.preconditions, resultTestCase.preconditions)
+        assertEquals(testCase.postconditions, resultTestCase.postconditions)
+        assertEquals(testCase.expectedResult, resultTestCase.expectedResult)
+        assertEquals(testCase.actualResult, resultTestCase.actualResult)
+    }
+
+    @Test
+    fun `should seed test case run actual result from test case and allow independent update`() {
+        val project = createProject()
+        val properties = getProperties()
+        val propertyValues = mutableMapOf<UUID, String>()
+        for (property in properties) {
+            if (property.isRequired) {
+                propertyValues[property.propertyConfigurationID] = property.defaultValue!!
+            }
+        }
+
+        val testCase = CreateTestCaseDTO(
+            title = "Checkout Test",
+            description = "Verify checkout flow",
+            testInstructions = "1. Add item to cart\n2. Checkout",
+            actualResult = "Template starting point",
+            propertyValues = propertyValues
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/test-cases/${project.projectShortCode}")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(testCase)))
+            .andExpect(status().isOk)
+
+        val createdTestCase = getTestCases(project.projectShortCode).first { it.title == testCase.title }
+
+        val createTestRunDTO = CreateTestRunDTO(
+            title = "Checkout Run",
+            description = "Run description",
+            testCaseIDs = listOf(createdTestCase.testCaseID)
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/test-runs/${project.projectShortCode}")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(createTestRunDTO)))
+            .andExpect(status().isOk)
+
+        val testRuns = getTestRuns(project.projectShortCode)
+        val testCaseRuns = getTestCaseRuns(project.projectShortCode, testRuns.first().testRunNumber)
+        val testCaseRun = testCaseRuns.first()
+
+        // seeded from the test case
+        assertEquals("Template starting point", testCaseRun.actualResult)
+
+        // update independently
+        val updateDTO = UpdateTestCaseRunDTO(
+            status = TestCaseRunStatus.PASS,
+            notes = "Worked fine",
+            actualResult = "Checkout completed successfully"
+        )
+
+        mockMvc.perform(put("/api/v1/workspace/test-case-runs/${testCaseRun.testCaseRunID}")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(updateDTO)))
+            .andExpect(status().isOk)
+
+        val updatedTestCaseRuns = getTestCaseRuns(project.projectShortCode, testRuns.first().testRunNumber)
+        assertEquals("Checkout completed successfully", updatedTestCaseRuns.first().actualResult)
+
+        // original test case's actualResult is untouched
+        val unchangedTestCase = getTestCases(project.projectShortCode).first { it.title == testCase.title }
+        assertEquals("Template starting point", unchangedTestCase.actualResult)
+    }
+
+    @Test
     fun `should fail to create test case when missing required property`() {
         val properties = getProperties()
         val propertyValues = mutableMapOf<UUID, String>()
