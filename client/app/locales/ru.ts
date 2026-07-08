@@ -19,6 +19,7 @@ export default {
 		listTitle: 'Проекты',
 		new: 'Создать проект',
 		code: 'Код проекта',
+		name: 'Название проекта',
 	},
 	testRun: {
 		status: {

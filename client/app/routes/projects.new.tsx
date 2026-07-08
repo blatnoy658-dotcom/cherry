@@ -1,5 +1,6 @@
 import { json, type ActionFunctionArgs, redirect } from '@remix-run/node'
 import { useNavigate, useSubmit, Form, useActionData } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { APIRoute, Route } from '~/utility/Routes'
 import { NewProject } from '~/models/project'
 import type { ErrorResponse } from '~/models/types'
@@ -20,6 +21,7 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function NewProjectPage() {
+	const { t } = useTranslation()
 	const navigate = useNavigate()
 	const submit = useSubmit()
 	const actionData = useActionData<ErrorResponse>()
@@ -44,7 +46,7 @@ export default function NewProjectPage() {
 		<div className="p-6 space-y-6">
 			<div className="flex items-center justify-between">
 				<h2 className="text-2xl font-semibold text-gray-900">
-					New Project
+					{t('project.new')}
 				</h2>
 			</div>
 			{actionData?.message && <ErrorMessage message={actionData.message} />}
@@ -55,7 +57,7 @@ export default function NewProjectPage() {
 							htmlFor="title"
 							className="block text-sm font-medium text-gray-700"
 						>
-							Project Name
+							{t('project.name')}
 						</label>
 						<input
 							type="text"
@@ -70,7 +72,7 @@ export default function NewProjectPage() {
 							htmlFor="shortCode"
 							className="block text-sm font-medium text-gray-700"
 						>
-							Project Short Code
+							{t('project.code')}
 						</label>
 						<input
 							type="text"
@@ -94,7 +96,7 @@ export default function NewProjectPage() {
 							htmlFor="description"
 							className="block text-sm font-medium text-gray-700"
 						>
-							Description
+							{t('common.description')}
 						</label>
 						<textarea
 							name="description"
@@ -109,13 +111,13 @@ export default function NewProjectPage() {
 							onClick={() => navigate('..')}
 							className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
 						>
-							Cancel
+							{t('common.cancel')}
 						</button>
 						<button
 							type="submit"
 							className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 						>
-							Create
+							{t('common.create')}
 						</button>
 					</div>
 				</Form>

@@ -1,5 +1,6 @@
 import { type LoaderFunctionArgs } from '@remix-run/node'
 import { useLoaderData, useNavigate } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import type { FetchResponse } from '~/models/types'
 import { APIRoute, Route } from '~/utility/Routes'
 import { Project } from '~/models/project'
@@ -15,22 +16,23 @@ export async function loader({ request }: LoaderFunctionArgs) {
 }
 
 export default function Projects() {
+	const { t } = useTranslation()
 	const navigate = useNavigate()
 	const { data } = useLoaderData<typeof loader>()
 
 	const columns: Column<Project>[] = [
 		{
-			header: 'Project Code',
+			header: t('project.code'),
 			key: 'projectShortCode',
 			render: (project) => project.projectShortCode,
 		},
 		{
-			header: 'Title',
+			header: t('common.title'),
 			key: 'title',
 			render: (project) => project.title,
 		},
 		{
-			header: 'Created',
+			header: t('common.created'),
 			key: 'creationDate',
 			render: (project) => <DateDisplay date={project.creationDate} />,
 		},
@@ -41,13 +43,13 @@ export default function Projects() {
 			<div className="p-6">
 				<div className="mb-6 flex items-center justify-between">
 					<h2 className="text-2xl font-semibold text-gray-900">
-						Projects
+						{t('project.listTitle')}
 					</h2>
 					<button
 						onClick={() => navigate(Route.newProject)}
 						className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 					>
-						New Project
+						{t('project.new')}
 					</button>
 				</div>
 

@@ -21,6 +21,7 @@ const en: typeof ru = {
 		listTitle: 'Projects',
 		new: 'New Project',
 		code: 'Project Code',
+		name: 'Project Name',
 	},
 	testRun: {
 		status: {
