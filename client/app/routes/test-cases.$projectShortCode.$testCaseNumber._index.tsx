@@ -56,6 +56,42 @@ export default function TestCaseDetails() {
 
 				<div>
 					<h3 className="text-xl font-semibold text-gray-900 mb-2">
+						{t('testCase.preconditions')}
+					</h3>
+					<div className="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
+						{testCase.preconditions || t('testCase.noPreconditions')}
+					</div>
+				</div>
+
+				<div>
+					<h3 className="text-xl font-semibold text-gray-900 mb-2">
+						{t('testCase.postconditions')}
+					</h3>
+					<div className="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
+						{testCase.postconditions || t('testCase.noPostconditions')}
+					</div>
+				</div>
+
+				<div>
+					<h3 className="text-xl font-semibold text-gray-900 mb-2">
+						{t('testCase.expectedResult')}
+					</h3>
+					<div className="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
+						{testCase.expectedResult || t('testCase.noExpectedResult')}
+					</div>
+				</div>
+
+				<div>
+					<h3 className="text-xl font-semibold text-gray-900 mb-2">
+						{t('testCase.actualResult')}
+					</h3>
+					<div className="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
+						{testCase.actualResult || t('testCase.noActualResult')}
+					</div>
+				</div>
+
+				<div>
+					<h3 className="text-xl font-semibold text-gray-900 mb-2">
 						{t('testCase.properties')}
 					</h3>
 					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
