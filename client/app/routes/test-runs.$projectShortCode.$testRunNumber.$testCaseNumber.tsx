@@ -26,6 +26,7 @@ import { ErrorMessage } from '../components/ErrorMessage'
 interface UpdateTestCaseRun extends Record<string, any> {
 	status: TestCaseRunStatus
 	notes?: string
+	actualResult?: string
 }
 
 export async function action({ request, params }: ActionFunctionArgs) {
@@ -88,11 +89,14 @@ export default function TestCaseRunDetails() {
 
 	const handleSave = () => {
 		const form = document.getElementById('testCaseForm') as HTMLFormElement
-		const notes = new FormData(form).get('notes') as string
+		const formData = new FormData(form)
+		const notes = formData.get('notes') as string
+		const actualResult = formData.get('actualResult') as string
 
 		const testCaseRunUpdate: UpdateTestCaseRun = {
 			status: selectedStatus,
 			notes,
+			actualResult,
 		}
 
 		fetcher.submit(
@@ -213,6 +217,39 @@ export default function TestCaseRunDetails() {
 					</section>
 				)}
 
+				{testCaseRun.testCase.preconditions && (
+					<section>
+						<h2 className="text-xl font-semibold text-gray-900 mb-4">
+							{t('testCase.preconditions')}
+						</h2>
+						<div className="prose prose-sm max-w-none whitespace-pre-wrap">
+							{testCaseRun.testCase.preconditions}
+						</div>
+					</section>
+				)}
+
+				{testCaseRun.testCase.postconditions && (
+					<section>
+						<h2 className="text-xl font-semibold text-gray-900 mb-4">
+							{t('testCase.postconditions')}
+						</h2>
+						<div className="prose prose-sm max-w-none whitespace-pre-wrap">
+							{testCaseRun.testCase.postconditions}
+						</div>
+					</section>
+				)}
+
+				{testCaseRun.testCase.expectedResult && (
+					<section>
+						<h2 className="text-xl font-semibold text-gray-900 mb-4">
+							{t('testCase.expectedResult')}
+						</h2>
+						<div className="prose prose-sm max-w-none whitespace-pre-wrap">
+							{testCaseRun.testCase.expectedResult}
+						</div>
+					</section>
+				)}
+
 				<section>
 					<h2 className="text-xl font-semibold text-gray-900 mb-4">
 						{t('testCase.testInstructions')}
@@ -224,6 +261,17 @@ export default function TestCaseRunDetails() {
 				</section>
 
 				<form id="testCaseForm">
+					<section>
+						<h2 className="text-xl font-semibold text-gray-900 mb-4">
+							{t('testCase.actualResult')}
+						</h2>
+						<textarea
+							name="actualResult"
+							defaultValue={testCaseRun.actualResult}
+							className="w-full min-h-[100px] p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+							placeholder={t('testCase.actualResultPlaceholder')}
+						/>
+					</section>
 					<section>
 						<h2 className="text-xl font-semibold text-gray-900 mb-4">
 							{t('testRun.notes')}
