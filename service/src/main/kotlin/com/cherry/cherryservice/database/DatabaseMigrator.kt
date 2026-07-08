@@ -233,6 +233,34 @@ class DatabaseMigrator(
                     jdbcTemplate.update("INSERT INTO schema_version (version) VALUES (?);", "0.0.3")
                 }
                 SchemaVersion.VERSION_0_0_3 -> {
+                    jdbcTemplate.execute("""
+                        ALTER TABLE test_cases
+                        ADD COLUMN preconditions TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.execute("""
+                        ALTER TABLE test_cases
+                        ADD COLUMN postconditions TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.execute("""
+                        ALTER TABLE test_cases
+                        ADD COLUMN expected_result TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.execute("""
+                        ALTER TABLE test_cases
+                        ADD COLUMN actual_result TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.execute("""
+                        ALTER TABLE test_case_runs
+                        ADD COLUMN actual_result TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.update("INSERT INTO schema_version (version) VALUES (?);", "0.0.4")
+                }
+                SchemaVersion.VERSION_0_0_4 -> {
                     break
                 }
             }
