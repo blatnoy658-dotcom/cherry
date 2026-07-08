@@ -87,6 +87,9 @@ const en: typeof ru = {
 		testInstructionsHelp: 'Enter the instructions for the test',
 		selector: {
 			selectedCount: 'Selected Test Cases: {{count}}',
+			selectedCount_one: 'Selected Test Cases: {{count}}',
+			selectedCount_few: 'Selected Test Cases: {{count}}',
+			selectedCount_many: 'Selected Test Cases: {{count}}',
 			searchPlaceholder: 'Search test cases...',
 			filter: 'Filter',
 			noMoreProperties: 'No more properties',
@@ -104,6 +107,7 @@ const en: typeof ru = {
 			COMPLETE: 'Complete',
 		},
 		new: 'Create Test Run',
+		defaultTitle: '{{date}} Test Run',
 		selectTestCases: 'Select Test Cases',
 		noTestCasesSelected: 'No test cases selected',
 		changeSelection: 'Change Selection',

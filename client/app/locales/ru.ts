@@ -85,6 +85,9 @@ export default {
 		testInstructionsHelp: 'Введите инструкции для теста',
 		selector: {
 			selectedCount: 'Выбрано тест-кейсов: {{count}}',
+			selectedCount_one: 'Выбран {{count}} тест-кейс',
+			selectedCount_few: 'Выбрано {{count}} тест-кейса',
+			selectedCount_many: 'Выбрано {{count}} тест-кейсов',
 			searchPlaceholder: 'Поиск тест-кейсов...',
 			filter: 'Фильтр',
 			noMoreProperties: 'Больше нет свойств',
@@ -102,6 +105,7 @@ export default {
 			COMPLETE: 'Завершён',
 		},
 		new: 'Создать тестовый прогон',
+		defaultTitle: 'Тестовый прогон {{date}}',
 		selectTestCases: 'Выбор тест-кейсов',
 		noTestCasesSelected: 'Тест-кейсы не выбраны',
 		changeSelection: 'Изменить выбор',

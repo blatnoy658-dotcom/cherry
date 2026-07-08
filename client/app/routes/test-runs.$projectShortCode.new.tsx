@@ -67,7 +67,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function NewTestRun() {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const navigate = useNavigate()
 	const { properties, testCases } = useLoaderData<typeof loader>()
 	const { project } = useOutletContext<ProjectTestRunsOutletContext>()
@@ -78,13 +78,13 @@ export default function NewTestRun() {
 	const submit = useSubmit()
 
 	const todayDateString = new Date()
-		.toLocaleDateString('en-US', {
+		.toLocaleDateString(i18n.language === 'ru' ? 'ru-RU' : 'en-US', {
 			year: 'numeric',
 			month: '2-digit',
 			day: '2-digit',
 		})
 		.replace(/\//g, '-')
-	const defaultTitle = `${todayDateString} Test Run`
+	const defaultTitle = t('testRun.defaultTitle', { date: todayDateString })
 
 	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
