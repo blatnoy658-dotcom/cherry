@@ -66,6 +66,8 @@ const en: typeof ru = {
 		optionsLabel: 'Options',
 		addOption: '+ Add Option',
 		optionPlaceholder: 'Option {{number}}',
+		titleRuLabel: 'Russian Title',
+		optionRuPlaceholder: 'Russian value (optional)',
 		value: {
 			Priority: 'Priority',
 			Type: 'Type',

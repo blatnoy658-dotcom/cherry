@@ -8,10 +8,12 @@ import { v4 as uuid } from 'uuid'
 
 export interface PropertyFormData extends Record<string, any> {
 	title: string
+	titleRu?: string
 	propertyType: PropertyType
 	isRequired: boolean
 	defaultValue?: string
 	selectOptions?: string[]
+	selectOptionsRu?: string[]
 }
 
 // Add FormMode enum
@@ -33,22 +35,25 @@ interface PropertyFormProps {
 interface SelectOption {
 	id: string
 	value: string
+	valueRu: string
 }
 
 const createInitialSelectState = (
 	selectOptions?: string[],
+	selectOptionsRu?: string[],
 	defaultValue?: string
 ): { options: SelectOption[]; defaultId?: string } => {
 	if (!selectOptions?.length) {
 		return {
-			options: [{ id: uuid(), value: '' }],
+			options: [{ id: uuid(), value: '', valueRu: '' }],
 			defaultId: undefined,
 		}
 	}
 
-	const options = selectOptions.map((value) => ({
+	const options = selectOptions.map((value, index) => ({
 		id: uuid(),
 		value,
+		valueRu: selectOptionsRu?.[index] ?? '',
 	}))
 
 	const defaultId = defaultValue
@@ -73,6 +78,7 @@ export default function PropertyForm({
 	] = useState(() =>
 		createInitialSelectState(
 			defaultValues?.selectOptions,
+			defaultValues?.selectOptionsRu,
 			defaultValues?.defaultValue
 		)
 	)
@@ -95,12 +101,18 @@ export default function PropertyForm({
 	)
 
 	const addOption = () => {
-		setSelectOptions([...selectOptions, { id: uuid(), value: '' }])
+		setSelectOptions([...selectOptions, { id: uuid(), value: '', valueRu: '' }])
 	}
 
 	const updateOption = (id: string, value: string) => {
 		setSelectOptions(
 			selectOptions.map((opt) => (opt.id === id ? { ...opt, value } : opt))
+		)
+	}
+
+	const updateOptionRu = (id: string, valueRu: string) => {
+		setSelectOptions(
+			selectOptions.map((opt) => (opt.id === id ? { ...opt, valueRu } : opt))
 		)
 	}
 
@@ -119,16 +131,24 @@ export default function PropertyForm({
 		const form = event.currentTarget
 
 		const formData = new FormData(form)
+		const validOptions =
+			selectedType === PropertyType.singleSelectList
+				? selectOptions.filter((opt) => opt.value.trim() !== '')
+				: []
+
 		const data: PropertyFormData = {
 			title: formData.get('title') as string,
+			titleRu: (formData.get('titleRu') as string) || undefined,
 			propertyType: selectedType,
 			isRequired: formData.get('isRequired') === 'true',
 			defaultValue: getDefaultValueForType(),
 			selectOptions:
 				selectedType === PropertyType.singleSelectList
-					? selectOptions
-							.filter((opt) => opt.value.trim() !== '')
-							.map((opt) => opt.value)
+					? validOptions.map((opt) => opt.value)
+					: undefined,
+			selectOptionsRu:
+				selectedType === PropertyType.singleSelectList
+					? validOptions.map((opt) => opt.valueRu)
 					: undefined,
 		}
 
@@ -261,21 +281,38 @@ export default function PropertyForm({
 		<Form onSubmit={handleSubmit} className="space-y-6">
 			{error && <ErrorMessage message={error} />}
 
-			<div>
-				<label
-					htmlFor="title"
-					className="block text-sm font-medium text-gray-700"
-				>
-					{t('common.title')}
-				</label>
-				<input
-					type="text"
-					name="title"
-					id="title"
-					required
-					defaultValue={defaultValues?.title}
-					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
-				/>
+			<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+				<div>
+					<label
+						htmlFor="title"
+						className="block text-sm font-medium text-gray-700"
+					>
+						{t('common.title')}
+					</label>
+					<input
+						type="text"
+						name="title"
+						id="title"
+						required
+						defaultValue={defaultValues?.title}
+						className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					/>
+				</div>
+				<div>
+					<label
+						htmlFor="titleRu"
+						className="block text-sm font-medium text-gray-700"
+					>
+						{t('property.titleRuLabel')}
+					</label>
+					<input
+						type="text"
+						name="titleRu"
+						id="titleRu"
+						defaultValue={defaultValues?.titleRu}
+						className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					/>
+				</div>
 			</div>
 
 			<div>
@@ -393,6 +430,20 @@ export default function PropertyForm({
 													placeholder={t('property.optionPlaceholder', {
 														number: index + 1,
 													})}
+													className="w-full border-0 px-4 py-2 focus:ring-0 focus:outline-none bg-transparent"
+												/>
+											</div>
+											<div className="flex-grow border-l border-gray-200">
+												<input
+													type="text"
+													value={option.valueRu}
+													onChange={(e) =>
+														updateOptionRu(
+															option.id,
+															e.target.value
+														)
+													}
+													placeholder={t('property.optionRuPlaceholder')}
 													className="w-full border-0 px-4 py-2 focus:ring-0 focus:outline-none bg-transparent"
 												/>
 											</div>

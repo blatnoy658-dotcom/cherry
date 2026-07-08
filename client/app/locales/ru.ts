@@ -64,6 +64,8 @@ export default {
 		optionsLabel: 'Варианты',
 		addOption: '+ Добавить вариант',
 		optionPlaceholder: 'Вариант {{number}}',
+		titleRuLabel: 'Название (RU)',
+		optionRuPlaceholder: 'Вариант на русском (необязательно)',
 		value: {
 			Priority: 'Приоритет',
 			Type: 'Тип',
