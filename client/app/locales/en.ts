@@ -4,6 +4,8 @@ const en: typeof ru = {
 	nav: {
 		projects: 'Projects',
 		configuration: 'Configuration',
+		testCases: 'Test Cases',
+		testRuns: 'Test Runs',
 	},
 	common: {
 		save: 'Save',
@@ -16,6 +18,10 @@ const en: typeof ru = {
 		description: 'Description',
 		created: 'Created',
 		status: 'Status',
+		actions: 'Actions',
+		select: 'Select...',
+		noItems: 'No items to display yet',
+		noOptions: 'No options available',
 	},
 	project: {
 		listTitle: 'Projects',

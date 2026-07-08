@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 interface SelectDropdownProps {
 	options: string[]
@@ -13,6 +14,7 @@ export function SelectDropdown({
 	onChange,
 	placeholder,
 }: SelectDropdownProps) {
+	const { t } = useTranslation()
 	const [isOpen, setIsOpen] = useState(false)
 	const buttonRef = useRef<HTMLButtonElement>(null)
 	const menuRef = useRef<HTMLDivElement>(null)
@@ -90,7 +92,7 @@ export function SelectDropdown({
 					className={`absolute z-10 mt-1 min-w-[200px] rounded-md bg-white shadow-lg border border-gray-200 overflow-hidden`}
 				>
 					<div className="px-3 py-2 text-sm text-gray-500">
-						No options available
+						{t('common.noOptions')}
 					</div>
 				</div>
 			)}

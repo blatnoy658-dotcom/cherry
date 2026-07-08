@@ -1,4 +1,5 @@
 import { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Checkbox } from './Checkbox'
 
 export interface TableRow<T> {
@@ -21,6 +22,7 @@ type TableProps<T> = {
 }
 
 export function Table<T>({ tableRows, columns, onRowClick, allowSelectAll }: TableProps<T>) {
+	const { t } = useTranslation()
 	// compute if all rows are selected
 	const allSelected = tableRows.length > 0 && tableRows.every((r) => r.isSelected)
 	// toggle selection on every row
@@ -63,7 +65,7 @@ export function Table<T>({ tableRows, columns, onRowClick, allowSelectAll }: Tab
 								colSpan={columns.length}
 								className="px-6 py-4 text-sm text-gray-500 text-center"
 							>
-								No items to display yet
+								{t('common.noItems')}
 							</td>
 						</tr>
 					) : (

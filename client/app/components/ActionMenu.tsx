@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 
 export interface ActionMenuItem {
 	label: string
@@ -14,7 +15,9 @@ interface ActionMenuProps {
 	label?: string
 }
 
-export function ActionMenu({ items, label = 'Actions' }: ActionMenuProps) {
+export function ActionMenu({ items, label }: ActionMenuProps) {
+	const { t } = useTranslation()
+	const displayLabel = label ?? t('common.actions')
 	const [isOpen, setIsOpen] = useState(false)
 	const menuRef = useRef<HTMLDivElement>(null)
 
@@ -46,7 +49,7 @@ export function ActionMenu({ items, label = 'Actions' }: ActionMenuProps) {
 				onClick={() => setIsOpen(!isOpen)}
 				className="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
 			>
-				{label}
+				{displayLabel}
 				<svg
 					className="w-5 h-5 ml-2 -mr-1"
 					viewBox="0 0 20 20"

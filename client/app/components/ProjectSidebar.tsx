@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Route } from '~/utility/Routes'
 import Sidebar from '~/components/Sidebar'
 
@@ -12,9 +13,10 @@ export default function ProjectSidebar({
 	title,
 	description,
 }: ProjectSidebarProps) {
+	const { t } = useTranslation()
 	const items = [
-		{ to: Route.viewProjectTestCases(projectShortCode), label: 'Test Cases' },
-		{ to: Route.viewProjectTestRuns(projectShortCode), label: 'Test Runs' },
+		{ to: Route.viewProjectTestCases(projectShortCode), label: t('nav.testCases') },
+		{ to: Route.viewProjectTestRuns(projectShortCode), label: t('nav.testRuns') },
 	]
 
 	return <Sidebar title={title} description={description} items={items} />

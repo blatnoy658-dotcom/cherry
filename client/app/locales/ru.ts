@@ -2,6 +2,8 @@ export default {
 	nav: {
 		projects: 'Проекты',
 		configuration: 'Конфигурация',
+		testCases: 'Тест-кейсы',
+		testRuns: 'Тестовые прогоны',
 	},
 	common: {
 		save: 'Сохранить',
@@ -14,6 +16,10 @@ export default {
 		description: 'Описание',
 		created: 'Создан',
 		status: 'Статус',
+		actions: 'Действия',
+		select: 'Выберите...',
+		noItems: 'Нет элементов для отображения',
+		noOptions: 'Нет доступных вариантов',
 	},
 	project: {
 		listTitle: 'Проекты',
