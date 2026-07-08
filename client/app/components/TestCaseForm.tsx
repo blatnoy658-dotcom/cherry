@@ -79,6 +79,10 @@ export function TestCaseForm({
 			title: formData.get('title') as string,
 			description: formData.get('description') as string,
 			testInstructions: formData.get('testInstructions') as string,
+			preconditions: formData.get('preconditions') as string,
+			postconditions: formData.get('postconditions') as string,
+			expectedResult: formData.get('expectedResult') as string,
+			actualResult: formData.get('actualResult') as string,
 			propertyValues,
 		}
 
@@ -122,6 +126,78 @@ export function TestCaseForm({
 					defaultValue={defaultValues?.description}
 					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
 					placeholder={t('testCase.descriptionPlaceholder')}
+				/>
+			</div>
+
+			{/* Pre-conditions Field */}
+			<div>
+				<label
+					htmlFor="preconditions"
+					className="block text-base font-semibold text-gray-700"
+				>
+					{t('testCase.preconditions')}
+				</label>
+				<textarea
+					name="preconditions"
+					id="preconditions"
+					rows={3}
+					defaultValue={defaultValues?.preconditions}
+					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					placeholder={t('testCase.preconditionsPlaceholder')}
+				/>
+			</div>
+
+			{/* Post-conditions Field */}
+			<div>
+				<label
+					htmlFor="postconditions"
+					className="block text-base font-semibold text-gray-700"
+				>
+					{t('testCase.postconditions')}
+				</label>
+				<textarea
+					name="postconditions"
+					id="postconditions"
+					rows={3}
+					defaultValue={defaultValues?.postconditions}
+					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					placeholder={t('testCase.postconditionsPlaceholder')}
+				/>
+			</div>
+
+			{/* Expected Result Field */}
+			<div>
+				<label
+					htmlFor="expectedResult"
+					className="block text-base font-semibold text-gray-700"
+				>
+					{t('testCase.expectedResult')}
+				</label>
+				<textarea
+					name="expectedResult"
+					id="expectedResult"
+					rows={3}
+					defaultValue={defaultValues?.expectedResult}
+					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					placeholder={t('testCase.expectedResultPlaceholder')}
+				/>
+			</div>
+
+			{/* Actual Result Field */}
+			<div>
+				<label
+					htmlFor="actualResult"
+					className="block text-base font-semibold text-gray-700"
+				>
+					{t('testCase.actualResult')}
+				</label>
+				<textarea
+					name="actualResult"
+					id="actualResult"
+					rows={3}
+					defaultValue={defaultValues?.actualResult}
+					className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+					placeholder={t('testCase.actualResultPlaceholder')}
 				/>
 			</div>
 
