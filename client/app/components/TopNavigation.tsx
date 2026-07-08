@@ -37,6 +37,7 @@ export default function TopNavigation() {
 					{languages.map((language) => (
 						<button
 							key={language.code}
+							aria-pressed={i18n.language === language.code}
 							onClick={() =>
 								fetcher.submit(
 									{ lng: language.code, redirectTo },
