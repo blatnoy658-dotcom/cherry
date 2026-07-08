@@ -184,12 +184,18 @@ class WorkspaceService(
                     }
                 }
 
+                if (property.selectOptionsRu != null) {
+                    require(property.selectOptionsRu.size == property.selectOptions?.size) { "selectOptionsRu must have the same number of entries as selectOptions" }
+                }
+
                 // intentionally don't allow direct changing of the property type in order to reduce complexity
                 // to change the type, the property should be deleted and recreated with the correct type
                 model.title = property.title
+                model.titleRu = property.titleRu
                 model.isRequired = property.isRequired
                 model.defaultValue = property.defaultValue
                 model.selectOptions = property.selectOptions
+                model.selectOptionsRu = property.selectOptionsRu
             }
         }
 
@@ -206,13 +212,19 @@ class WorkspaceService(
             requireNotNull(property.defaultValue) { "Missing default value" }
         }
 
+        if (property.selectOptionsRu != null) {
+            require(property.selectOptionsRu.size == property.selectOptions?.size) { "selectOptionsRu must have the same number of entries as selectOptions" }
+        }
+
         val newModel = PropertyConfiguration(
             source = PropertyConfigurationSource.CUSTOMER,
             title = property.title,
+            titleRu = property.titleRu,
             propertyType = property.propertyType,
             isRequired = property.isRequired,
             defaultValue = property.defaultValue,
-            selectOptions = property.selectOptions
+            selectOptions = property.selectOptions,
+            selectOptionsRu = property.selectOptionsRu
         )
 
         propertyConfigurationRepository.save(newModel)

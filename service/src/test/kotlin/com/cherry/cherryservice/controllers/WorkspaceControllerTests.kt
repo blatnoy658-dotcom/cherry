@@ -333,6 +333,81 @@ class WorkspaceControllerTests {
     }
 
     @Test
+    fun `should create select list property with matching selectOptionsRu`() {
+        val property = CreatePropertyConfigurationDTO(
+            title = "Severity",
+            titleRu = "Серьёзность",
+            propertyType = PropertyConfigurationType.SINGLE_SELECT_LIST,
+            isRequired = true,
+            defaultValue = "Blocker",
+            selectOptions = listOf("Blocker", "Major", "Minor"),
+            selectOptionsRu = listOf("Блокирующий", "Значительный", "Незначительный")
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/properties")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(property)))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.status").value("SUCCESS"))
+
+        val resultProperty = getProperties().first { it.title == property.title }
+        assertEquals(property.titleRu, resultProperty.titleRu)
+        assertEquals(property.selectOptionsRu, resultProperty.selectOptionsRu)
+    }
+
+    @Test
+    fun `should allow blank entries in selectOptionsRu`() {
+        val property = CreatePropertyConfigurationDTO(
+            title = "Environment",
+            titleRu = "Окружение",
+            propertyType = PropertyConfigurationType.SINGLE_SELECT_LIST,
+            isRequired = true,
+            defaultValue = "Staging",
+            selectOptions = listOf("Staging", "Production"),
+            selectOptionsRu = listOf("", "Продакшн")
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/properties")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(property)))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$.status").value("SUCCESS"))
+
+        val resultProperty = getProperties().first { it.title == property.title }
+        assertEquals(listOf("", "Продакшн"), resultProperty.selectOptionsRu)
+    }
+
+    @Test
+    fun `should fail to create property when selectOptionsRu length does not match selectOptions`() {
+        val property = CreatePropertyConfigurationDTO(
+            title = "Mismatched",
+            propertyType = PropertyConfigurationType.SINGLE_SELECT_LIST,
+            isRequired = true,
+            defaultValue = "A",
+            selectOptions = listOf("A", "B", "C"),
+            selectOptionsRu = listOf("А", "Б")
+        )
+
+        mockMvc.perform(post("/api/v1/workspace/properties")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(property)))
+            .andExpect(status().isBadRequest)
+    }
+
+    @Test
+    fun `should have Russian translations backfilled for system properties`() {
+        val properties = getProperties()
+
+        val priority = properties.first { it.title == "Priority" }
+        assertEquals("Приоритет", priority.titleRu)
+        assertEquals(listOf("Критический", "Высокий", "Средний", "Низкий"), priority.selectOptionsRu)
+
+        val type = properties.first { it.title == "Type" }
+        assertEquals("Тип", type.titleRu)
+        assertEquals(listOf("Другое", "Функциональный", "Смоук", "Исследовательский"), type.selectOptionsRu)
+    }
+
+    @Test
     fun `should fail to create required property without default value`() {
         val property = CreatePropertyConfigurationDTO(
             title = "Invalid Required Property",
