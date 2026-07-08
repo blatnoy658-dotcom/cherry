@@ -39,10 +39,12 @@ export interface PropertyConfiguration {
 	creationDate: number
 	source: PropertyConfigurationSource
 	title: string
+	titleRu?: string
 	propertyType: PropertyType
 	isRequired: boolean
 	defaultValue?: string
 	selectOptions?: string[]
+	selectOptionsRu?: string[]
 }
 
 export interface EnumConfiguration {
