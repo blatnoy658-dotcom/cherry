@@ -7,6 +7,7 @@ import {
 } from '~/models/types'
 import { Table, type Column } from '~/components/Table'
 import { useNavigate } from '@remix-run/react'
+import { translatePropertyText } from '~/utility/propertyText'
 
 export default function ConfigurationProperties() {
 	const { t } = useTranslation()
@@ -17,7 +18,7 @@ export default function ConfigurationProperties() {
 		{
 			header: t('common.title'),
 			key: 'title',
-			render: (property) => property.title,
+			render: (property) => translatePropertyText(t, property.title),
 		},
 		{
 			header: t('testCase.type'),
@@ -29,7 +30,9 @@ export default function ConfigurationProperties() {
 			key: 'defaultValue',
 			render: (property) => (
 				<span className="text-gray-500">
-					{property.defaultValue || '-'}
+					{property.defaultValue
+						? translatePropertyText(t, property.defaultValue)
+						: '-'}
 				</span>
 			),
 		},

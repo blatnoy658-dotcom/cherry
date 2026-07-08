@@ -2,6 +2,7 @@ import { PropertyConfiguration, PropertyType } from '../models/types'
 import { SelectDropdown } from './SelectDropdown'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { translatePropertyText } from '~/utility/propertyText'
 
 interface PropertyInputProps {
 	property: PropertyConfiguration
@@ -35,9 +36,10 @@ export const PropertyInput = ({
 		property.propertyType === PropertyType.singleSelectList
 			? t('property.selectAction')
 			: t('property.enterAction')
-	const placeholder = `${actionWord} ${property.title}${
-		!property.isRequired ? ` (${t('property.optional')})` : ''
-	}`
+	const placeholder = `${actionWord} ${translatePropertyText(
+		t,
+		property.title
+	)}${!property.isRequired ? ` (${t('property.optional')})` : ''}`
 
 	const handleChange = (newValue: string) => {
 		setInternalValue(newValue)
@@ -82,6 +84,7 @@ export const PropertyInput = ({
 					value={internalValue}
 					onChange={handleChange}
 					placeholder={placeholder}
+					optionLabel={(option) => translatePropertyText(t, option)}
 				/>
 			)
 		default:

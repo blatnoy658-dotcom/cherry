@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { TestCaseOutletContext } from '~/models/types'
 import { BackButton } from '~/components/BackButton'
 import { DateDisplay } from '~/components/DateDisplay'
+import { translatePropertyText } from '~/utility/propertyText'
 
 export default function TestCaseDetails() {
 	const { t } = useTranslation()
@@ -66,10 +67,15 @@ export default function TestCaseDetails() {
 								}
 							>
 								<div className="text-sm font-medium text-gray-900">
-									{propertyValue.propertyConfiguration.title}
+									{translatePropertyText(
+										t,
+										propertyValue.propertyConfiguration.title
+									)}
 								</div>
 								<div className="mt-2 text-sm text-gray-700">
-									{propertyValue.value || t('property.notSet')}
+									{propertyValue.value
+										? translatePropertyText(t, propertyValue.value)
+										: t('property.notSet')}
 								</div>
 							</div>
 						))}

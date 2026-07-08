@@ -66,6 +66,18 @@ const en: typeof ru = {
 		optionsLabel: 'Options',
 		addOption: '+ Add Option',
 		optionPlaceholder: 'Option {{number}}',
+		value: {
+			Priority: 'Priority',
+			Type: 'Type',
+			Critical: 'Critical',
+			High: 'High',
+			Medium: 'Medium',
+			Low: 'Low',
+			Other: 'Other',
+			Functional: 'Functional',
+			Smoke: 'Smoke',
+			Exploratory: 'Exploratory',
+		},
 	},
 	testCase: {
 		new: 'New Test Case',

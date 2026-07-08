@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ProjectTestCasesOutletContext, TestCase } from '~/models/types'
 import { Table, type Column } from '~/components/Table'
 import { DateDisplay } from '~/components/DateDisplay'
+import { translatePropertyText } from '~/utility/propertyText'
 
 export default function TestCasesIndex() {
 	const { t } = useTranslation()
@@ -31,21 +32,22 @@ export default function TestCasesIndex() {
 		{
 			header: t('testCase.priority'),
 			key: 'priority',
-			render: (testCase) =>
-				priorityConfig
-					? testCase.propertyValues[
-							priorityConfig.propertyConfigurationID
-					  ] || '-'
-					: '-',
+			render: (testCase) => {
+				const value = priorityConfig
+					? testCase.propertyValues[priorityConfig.propertyConfigurationID]
+					: undefined
+				return value ? translatePropertyText(t, value) : '-'
+			},
 		},
 		{
 			header: t('testCase.type'),
 			key: 'type',
-			render: (testCase) =>
-				typeConfig
-					? testCase.propertyValues[typeConfig.propertyConfigurationID] ||
-					  '-'
-					: '-',
+			render: (testCase) => {
+				const value = typeConfig
+					? testCase.propertyValues[typeConfig.propertyConfigurationID]
+					: undefined
+				return value ? translatePropertyText(t, value) : '-'
+			},
 		},
 		{
 			header: t('common.created'),

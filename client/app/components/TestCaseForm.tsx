@@ -11,6 +11,7 @@ import { useRef, useEffect } from 'react'
 import { SelectDropdown } from './SelectDropdown'
 import { ErrorMessage } from './ErrorMessage'
 import { PropertyInput } from './PropertyInput'
+import { translatePropertyText } from '~/utility/propertyText'
 
 export enum TestCaseFormMode {
 	create,
@@ -133,7 +134,7 @@ export function TestCaseForm({
 					{properties.map((property) => (
 						<div key={property.propertyConfigurationID}>
 							<div className="text-sm font-medium text-gray-900">
-								{property.title}
+								{translatePropertyText(t, property.title)}
 							</div>
 							<PropertyInput
 								property={property}

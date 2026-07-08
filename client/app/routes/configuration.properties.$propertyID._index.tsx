@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { PropertyConfigurationDetailsOutletContext } from '~/models/types'
 import { BackButton } from '~/components/BackButton'
 import { DateDisplay } from '~/components/DateDisplay'
+import { translatePropertyText } from '~/utility/propertyText'
 
 export default function PropertyDetailsIndex() {
 	const { t } = useTranslation()
@@ -23,7 +24,7 @@ export default function PropertyDetailsIndex() {
 
 			<div>
 				<h2 className="text-2xl font-semibold text-gray-900 mb-6">
-					{property.title}
+					{translatePropertyText(t, property.title)}
 				</h2>
 
 				<dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -59,7 +60,9 @@ export default function PropertyDetailsIndex() {
 							{t('property.defaultValue')}
 						</dt>
 						<dd className="mt-1 text-sm text-gray-900">
-							{property.defaultValue || '-'}
+							{property.defaultValue
+								? translatePropertyText(t, property.defaultValue)
+								: '-'}
 						</dd>
 					</div>
 
@@ -69,7 +72,9 @@ export default function PropertyDetailsIndex() {
 								{t('property.selectOptionsLabel')}
 							</dt>
 							<dd className="mt-1 text-sm text-gray-900">
-								{property.selectOptions.join(', ')}
+								{property.selectOptions
+									.map((option) => translatePropertyText(t, option))
+									.join(', ')}
 							</dd>
 						</div>
 					)}

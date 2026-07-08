@@ -6,6 +6,7 @@ interface SelectDropdownProps {
 	value?: string
 	onChange: (value: string) => void
 	placeholder: string
+	optionLabel?: (option: string) => string
 }
 
 export function SelectDropdown({
@@ -13,6 +14,7 @@ export function SelectDropdown({
 	value,
 	onChange,
 	placeholder,
+	optionLabel,
 }: SelectDropdownProps) {
 	const { t } = useTranslation()
 	const [isOpen, setIsOpen] = useState(false)
@@ -48,7 +50,7 @@ export function SelectDropdown({
 				<span
 					className={`px-1 ${!value ? 'text-gray-500' : 'text-gray-900'}`}
 				>
-					{value || placeholder}
+					{value ? (optionLabel ? optionLabel(value) : value) : placeholder}
 				</span>
 				<svg
 					className={`h-5 w-5 text-gray-400 transition-transform duration-200 ${
@@ -81,7 +83,7 @@ export function SelectDropdown({
 								}}
 								className="w-full text-left px-3 py-2 text-sm text-gray-900 hover:bg-gray-100 cursor-pointer"
 							>
-								{option}
+								{optionLabel ? optionLabel(option) : option}
 							</button>
 						))}
 					</div>

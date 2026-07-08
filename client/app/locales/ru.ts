@@ -64,6 +64,18 @@ export default {
 		optionsLabel: 'Варианты',
 		addOption: '+ Добавить вариант',
 		optionPlaceholder: 'Вариант {{number}}',
+		value: {
+			Priority: 'Приоритет',
+			Type: 'Тип',
+			Critical: 'Критический',
+			High: 'Высокий',
+			Medium: 'Средний',
+			Low: 'Низкий',
+			Other: 'Другое',
+			Functional: 'Функциональный',
+			Smoke: 'Смоук',
+			Exploratory: 'Исследовательский',
+		},
 	},
 	testCase: {
 		new: 'Создать тест-кейс',
