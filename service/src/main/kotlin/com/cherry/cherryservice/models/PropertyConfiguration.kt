@@ -35,6 +35,9 @@ class PropertyConfiguration(
     @Column(name = "title", nullable = false)
     var title: String,
 
+    @Column(name = "title_ru", nullable = true)
+    var titleRu: String?,
+
     @Column(name = "property_type", nullable = false)
     @Enumerated(EnumType.STRING)
     var propertyType: PropertyConfigurationType,
@@ -48,9 +51,13 @@ class PropertyConfiguration(
     @Column(name = "select_options", nullable = true)
     @JdbcTypeCode(SqlTypes.ARRAY)
     var selectOptions: List<String>?,
+
+    @Column(name = "select_options_ru", nullable = true)
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    var selectOptionsRu: List<String>?,
 ) {
 
     fun toDTO(): PropertyConfigurationDTO {
-        return PropertyConfigurationDTO(externalID, creationDate, source, title, propertyType, isRequired, defaultValue, selectOptions)
+        return PropertyConfigurationDTO(externalID, creationDate, source, title, titleRu, propertyType, isRequired, defaultValue, selectOptions, selectOptionsRu)
     }
 }

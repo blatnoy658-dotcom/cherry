@@ -4,9 +4,11 @@ import com.fasterxml.jackson.annotation.JsonProperty
 
 data class CreatePropertyConfigurationDTO(
     val title: String,
+    val titleRu: String? = null,
     val propertyType: PropertyConfigurationType,
     @JsonProperty("isRequired")
     val isRequired: Boolean,
     val defaultValue: String?,
-    val selectOptions: List<String>?
+    val selectOptions: List<String>?,
+    val selectOptionsRu: List<String>? = null
 )
