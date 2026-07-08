@@ -204,6 +204,35 @@ class DatabaseMigrator(
                     jdbcTemplate.update("INSERT INTO schema_version (version) VALUES (?);", "0.0.2")
                 }
                 SchemaVersion.VERSION_0_0_2 -> {
+                    jdbcTemplate.execute("""
+                        ALTER TABLE property_configurations
+                        ADD COLUMN title_ru TEXT;
+                    """.trimIndent())
+
+                    jdbcTemplate.execute("""
+                        ALTER TABLE property_configurations
+                        ADD COLUMN select_options_ru TEXT[];
+                    """.trimIndent())
+
+                    jdbcTemplate.update(
+                        "UPDATE property_configurations SET title_ru = ?, select_options_ru = ? WHERE title = ? AND source = ?;",
+                        "Приоритет",
+                        arrayOf("Критический", "Высокий", "Средний", "Низкий"),
+                        "Priority",
+                        PropertyConfigurationSource.SYSTEM.toString()
+                    )
+
+                    jdbcTemplate.update(
+                        "UPDATE property_configurations SET title_ru = ?, select_options_ru = ? WHERE title = ? AND source = ?;",
+                        "Тип",
+                        arrayOf("Другое", "Функциональный", "Смоук", "Исследовательский"),
+                        "Type",
+                        PropertyConfigurationSource.SYSTEM.toString()
+                    )
+
+                    jdbcTemplate.update("INSERT INTO schema_version (version) VALUES (?);", "0.0.3")
+                }
+                SchemaVersion.VERSION_0_0_3 -> {
                     break
                 }
             }
