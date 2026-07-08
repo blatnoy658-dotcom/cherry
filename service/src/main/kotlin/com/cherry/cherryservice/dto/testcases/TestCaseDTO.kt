@@ -11,5 +11,9 @@ data class TestCaseDTO(
     val title: String,
     val description: String?,
     val testInstructions: String?,
+    val preconditions: String?,
+    val postconditions: String?,
+    val expectedResult: String?,
+    val actualResult: String?,
     val propertyValues: Map<UUID, String>
 )

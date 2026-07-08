@@ -47,8 +47,11 @@ class TestCaseRun(
 
     @Column(name = "notes")
     var notes: String?,
+
+    @Column(name = "actual_result")
+    var actualResult: String?,
 ) {
     fun toDTO(): TestCaseRunDTO {
-        return TestCaseRunDTO(externalID, creationDate, testCase.toDTO(), status, title, description, testInstructions, notes)
+        return TestCaseRunDTO(externalID, creationDate, testCase.toDTO(), status, title, description, testInstructions, notes, actualResult)
     }
 }

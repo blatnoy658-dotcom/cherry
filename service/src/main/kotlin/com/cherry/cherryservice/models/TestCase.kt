@@ -40,6 +40,18 @@ class TestCase(
     @Column(name = "test_instructions")
     var testInstructions: String?,
 
+    @Column(name = "preconditions")
+    var preconditions: String?,
+
+    @Column(name = "postconditions")
+    var postconditions: String?,
+
+    @Column(name = "expected_result")
+    var expectedResult: String?,
+
+    @Column(name = "actual_result")
+    var actualResult: String?,
+
     @OneToMany(mappedBy = "testCase")
     val propertyValues: List<TestCasePropertyValue> = emptyList(),
 ) {
@@ -50,6 +62,6 @@ class TestCase(
             propertyValueMap[propertyValue.propertyConfiguration.externalID] = propertyValue.value
         }
 
-        return TestCaseDTO(externalID, creationDate, project.externalID, testCaseNumber, title, description, testInstructions, propertyValueMap)
+        return TestCaseDTO(externalID, creationDate, project.externalID, testCaseNumber, title, description, testInstructions, preconditions, postconditions, expectedResult, actualResult, propertyValueMap)
     }
 }
