@@ -97,6 +97,18 @@ export default {
 		testInstructionsPlaceholder:
 			'1. Перейдите на страницу входа\n2. Введите учетные данные\n3. Нажмите кнопку входа\n4. Убедитесь, что отображается панель управления',
 		testInstructionsHelp: 'Введите инструкции для теста',
+		preconditions: 'Предусловия',
+		postconditions: 'Постусловия',
+		expectedResult: 'Ожидаемый результат',
+		actualResult: 'Фактический результат',
+		noPreconditions: 'Предусловия не указаны',
+		noPostconditions: 'Постусловия не указаны',
+		noExpectedResult: 'Ожидаемый результат не указан',
+		noActualResult: 'Фактический результат не указан',
+		preconditionsPlaceholder: 'Введите предусловия',
+		postconditionsPlaceholder: 'Введите постусловия',
+		expectedResultPlaceholder: 'Введите ожидаемый результат',
+		actualResultPlaceholder: 'Введите фактический результат',
 		selector: {
 			selectedCount: 'Выбрано тест-кейсов: {{count}}',
 			selectedCount_one: 'Выбран {{count}} тест-кейс',

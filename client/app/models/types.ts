@@ -8,6 +8,10 @@ export interface TestCase {
 	title: string
 	description?: string
 	testInstructions?: string
+	preconditions?: string
+	postconditions?: string
+	expectedResult?: string
+	actualResult?: string
 	propertyValues: Record<string, string>
 }
 
@@ -15,6 +19,10 @@ export interface CreateTestCase extends Record<string, any> {
 	title: string
 	description: string
 	testInstructions: string
+	preconditions: string
+	postconditions: string
+	expectedResult: string
+	actualResult: string
 	propertyValues: Record<string, string>
 }
 
@@ -97,6 +105,7 @@ export interface TestCaseRun {
 	description?: string
 	testInstructions?: string
 	notes?: string
+	actualResult?: string
 }
 
 export interface UpdateTestRun extends Record<string, any> {

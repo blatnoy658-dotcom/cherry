@@ -99,6 +99,18 @@ const en: typeof ru = {
 		testInstructionsPlaceholder:
 			'1. Navigate to login page\n2. Enter credentials\n3. Click login button\n4. Verify dashboard is displayed',
 		testInstructionsHelp: 'Enter the instructions for the test',
+		preconditions: 'Pre-conditions',
+		postconditions: 'Post-conditions',
+		expectedResult: 'Expected Result',
+		actualResult: 'Actual Result',
+		noPreconditions: 'No preconditions provided',
+		noPostconditions: 'No postconditions provided',
+		noExpectedResult: 'No expected result provided',
+		noActualResult: 'No actual result provided',
+		preconditionsPlaceholder: 'Enter preconditions',
+		postconditionsPlaceholder: 'Enter postconditions',
+		expectedResultPlaceholder: 'Enter expected result',
+		actualResultPlaceholder: 'Enter actual result',
 		selector: {
 			selectedCount: 'Selected Test Cases: {{count}}',
 			selectedCount_one: 'Selected Test Cases: {{count}}',
