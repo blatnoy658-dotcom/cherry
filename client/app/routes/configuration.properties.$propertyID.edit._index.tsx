@@ -4,6 +4,7 @@ import {
 	redirect,
 } from '@remix-run/node'
 import { useActionData, useOutletContext, useSubmit } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import type { PropertyFormData } from '~/components/PropertyForm'
 import PropertyForm, { PropertyFormMode } from '~/components/PropertyForm'
 import { APIRoute, Route } from '~/utility/Routes'
@@ -37,13 +38,14 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function EditProperty() {
+	const { t } = useTranslation()
 	const { property } =
 		useOutletContext<PropertyConfigurationDetailsOutletContext>()
 	const actionData = useActionData<ErrorResponse>()
 	const submit = useSubmit()
 
 	const handleDelete = () => {
-		if (window.confirm('Are you sure you want to delete this property?')) {
+		if (window.confirm(t('property.confirmDelete'))) {
 			submit(null, { method: 'DELETE' })
 		}
 	}
@@ -60,7 +62,7 @@ export default function EditProperty() {
 		<div>
 			<div className="mb-6">
 				<h2 className="text-2xl font-semibold text-gray-900">
-					Edit Property
+					{t('property.edit')}
 				</h2>
 			</div>
 
@@ -68,7 +70,7 @@ export default function EditProperty() {
 				defaultValues={property}
 				onSubmit={handleSubmit}
 				error={actionData?.message}
-				submitLabel="Save Changes"
+				submitLabel={t('common.save')}
 				mode={PropertyFormMode.edit}
 				onDelete={handleDelete}
 			/>

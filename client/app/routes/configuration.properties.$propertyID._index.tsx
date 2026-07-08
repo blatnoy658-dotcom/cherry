@@ -1,10 +1,11 @@
 import { Link, useOutletContext } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { PropertyConfigurationDetailsOutletContext } from '~/models/types'
-import { Tools } from '~/utility/Tools'
 import { BackButton } from '~/components/BackButton'
 import { DateDisplay } from '~/components/DateDisplay'
 
 export default function PropertyDetailsIndex() {
+	const { t } = useTranslation()
 	const { property } =
 		useOutletContext<PropertyConfigurationDetailsOutletContext>()
 
@@ -16,7 +17,7 @@ export default function PropertyDetailsIndex() {
 					to="edit"
 					className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 				>
-					Edit Property
+					{t('property.edit')}
 				</Link>
 			</div>
 
@@ -28,32 +29,34 @@ export default function PropertyDetailsIndex() {
 				<dl className="grid grid-cols-1 gap-6 sm:grid-cols-2">
 					<div>
 						<dt className="text-sm font-medium text-gray-500">
-							Property Type
+							{t('property.propertyTypeLabel')}
 						</dt>
 						<dd className="mt-1 text-sm text-gray-900">
-							{Tools.propertyTypeToDisplayText(property.propertyType)}
-						</dd>
-					</div>
-
-					<div>
-						<dt className="text-sm font-medium text-gray-500">Source</dt>
-						<dd className="mt-1 text-sm text-gray-900">
-							{Tools.capitalizeFirstLetter(property.source)}
+							{t(`property.type.${property.propertyType}`)}
 						</dd>
 					</div>
 
 					<div>
 						<dt className="text-sm font-medium text-gray-500">
-							Required
+							{t('property.sourceLabel')}
 						</dt>
 						<dd className="mt-1 text-sm text-gray-900">
-							{property.isRequired ? 'Yes' : 'No'}
+							{t(`property.source.${property.source}`)}
 						</dd>
 					</div>
 
 					<div>
 						<dt className="text-sm font-medium text-gray-500">
-							Default Value
+							{t('property.required')}
+						</dt>
+						<dd className="mt-1 text-sm text-gray-900">
+							{property.isRequired ? t('property.yes') : t('property.no')}
+						</dd>
+					</div>
+
+					<div>
+						<dt className="text-sm font-medium text-gray-500">
+							{t('property.defaultValue')}
 						</dt>
 						<dd className="mt-1 text-sm text-gray-900">
 							{property.defaultValue || '-'}
@@ -63,7 +66,7 @@ export default function PropertyDetailsIndex() {
 					{property.selectOptions && (
 						<div className="sm:col-span-2">
 							<dt className="text-sm font-medium text-gray-500">
-								Select Options
+								{t('property.selectOptionsLabel')}
 							</dt>
 							<dd className="mt-1 text-sm text-gray-900">
 								{property.selectOptions.join(', ')}
@@ -72,7 +75,9 @@ export default function PropertyDetailsIndex() {
 					)}
 
 					<div className="sm:col-span-2">
-						<dt className="text-sm font-medium text-gray-500">Created</dt>
+						<dt className="text-sm font-medium text-gray-500">
+							{t('common.created')}
+						</dt>
 						<dd className="mt-1 text-sm text-gray-900">
 							<DateDisplay date={property.creationDate} />
 						</dd>

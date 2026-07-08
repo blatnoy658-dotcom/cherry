@@ -1,8 +1,8 @@
 import { Form, Link } from '@remix-run/react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { PropertyConfiguration, PropertyType } from '~/models/types'
 import { SelectDropdown } from './SelectDropdown'
-import { Tools } from '../utility/Tools'
 import { ErrorMessage } from './ErrorMessage'
 import { v4 as uuid } from 'uuid'
 
@@ -66,6 +66,7 @@ export default function PropertyForm({
 	mode,
 	onDelete,
 }: PropertyFormProps) {
+	const { t } = useTranslation()
 	const [
 		{ options: selectOptions, defaultId: selectedDefaultValueId },
 		setSelectState,
@@ -148,6 +149,8 @@ export default function PropertyForm({
 		}
 	}
 
+	const optionalSuffix = isRequired ? '' : ` (${t('property.optional')})`
+
 	const renderDefaultValueInput = () => {
 		switch (selectedType) {
 			case PropertyType.singleSelectList:
@@ -156,11 +159,9 @@ export default function PropertyForm({
 						options={getDefaultValueOptions()}
 						value={getCurrentDefaultValue()}
 						onChange={handleDefaultValueChange}
-						placeholder={
-							isRequired
-								? 'Select a default value'
-								: 'Select a default value (optional)'
-						}
+						placeholder={`${t(
+							'property.selectDefaultValuePlaceholder'
+						)}${optionalSuffix}`}
 					/>
 				)
 			case PropertyType.text:
@@ -169,11 +170,9 @@ export default function PropertyForm({
 						type="text"
 						value={textDefaultValue}
 						onChange={(e) => setTextDefaultValue(e.target.value)}
-						placeholder={
-							isRequired
-								? 'Enter default value'
-								: 'Enter default value (optional)'
-						}
+						placeholder={`${t(
+							'property.enterDefaultValuePlaceholder'
+						)}${optionalSuffix}`}
 						className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
 					/>
 				)
@@ -183,11 +182,9 @@ export default function PropertyForm({
 						type="number"
 						value={textDefaultValue}
 						onChange={(e) => setTextDefaultValue(e.target.value)}
-						placeholder={
-							isRequired
-								? 'Enter default value'
-								: 'Enter default value (optional)'
-						}
+						placeholder={`${t(
+							'property.enterDefaultValuePlaceholder'
+						)}${optionalSuffix}`}
 						className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
 					/>
 				)
@@ -212,18 +209,20 @@ export default function PropertyForm({
 		}
 	}
 
+	const noDefaultValue = t('property.notSet')
+
 	const propertyTypeOptions = [
 		{
 			value: PropertyType.text,
-			label: Tools.propertyTypeToDisplayText(PropertyType.text),
+			label: t(`property.type.${PropertyType.text}`),
 		},
 		{
 			value: PropertyType.number,
-			label: Tools.propertyTypeToDisplayText(PropertyType.number),
+			label: t(`property.type.${PropertyType.number}`),
 		},
 		{
 			value: PropertyType.singleSelectList,
-			label: Tools.propertyTypeToDisplayText(PropertyType.singleSelectList),
+			label: t(`property.type.${PropertyType.singleSelectList}`),
 		},
 	]
 
@@ -234,12 +233,12 @@ export default function PropertyForm({
 
 		return isRequired
 			? validSelectOptions
-			: ['No default value', ...validSelectOptions]
+			: [noDefaultValue, ...validSelectOptions]
 	}
 
 	const getCurrentDefaultValue = () => {
 		if (selectedDefaultValueId === undefined) {
-			return isRequired ? '' : 'No default value'
+			return isRequired ? '' : noDefaultValue
 		}
 
 		return (
@@ -249,7 +248,7 @@ export default function PropertyForm({
 	}
 
 	const handleDefaultValueChange = (value: string) => {
-		if (value === 'No default value') {
+		if (value === noDefaultValue) {
 			setSelectedDefaultValueId(undefined)
 			return
 		}
@@ -267,7 +266,7 @@ export default function PropertyForm({
 					htmlFor="title"
 					className="block text-sm font-medium text-gray-700"
 				>
-					Name
+					{t('common.title')}
 				</label>
 				<input
 					type="text"
@@ -294,7 +293,7 @@ export default function PropertyForm({
 						htmlFor="isRequired"
 						className="ml-2 block text-sm font-medium text-gray-700"
 					>
-						Required
+						{t('property.required')}
 					</label>
 				</div>
 			</div>
@@ -305,7 +304,7 @@ export default function PropertyForm({
 						htmlFor="propertyType"
 						className="block text-sm font-medium text-gray-700"
 					>
-						Type
+						{t('testCase.type')}
 					</label>
 					{mode === PropertyFormMode.edit && (
 						<div className="group relative">
@@ -324,8 +323,7 @@ export default function PropertyForm({
 								</svg>
 							</span>
 							<div className="absolute left-full top-1/2 ml-2 hidden w-64 -translate-y-1/2 rounded-md bg-gray-900 px-3 py-1 text-sm text-white group-hover:block z-10">
-								To change the type, delete this property and create a
-								new one
+								{t('property.typeChangeTooltip')}
 								<div className="absolute left-0 top-1/2 -ml-1 -translate-y-1/2 border-4 border-transparent border-r-gray-900"></div>
 							</div>
 						</div>
@@ -347,13 +345,13 @@ export default function PropertyForm({
 								setSelectedType(option.value)
 							}
 						}}
-						placeholder="Select a type"
+						placeholder={t('property.selectTypePlaceholder')}
 					/>
 				) : (
 					<input
 						type="text"
 						readOnly
-						value={Tools.propertyTypeToDisplayText(selectedType)}
+						value={t(`property.type.${selectedType}`)}
 						className="block w-full rounded-md border border-gray-300 bg-gray-50 px-3 py-2 text-gray-900"
 					/>
 				)}
@@ -366,14 +364,14 @@ export default function PropertyForm({
 							<div className="flex items-center mb-2">
 								<div className="flex flex-grow items-center justify-between gap-4">
 									<label className="block text-sm font-medium text-gray-700">
-										Options
+										{t('property.optionsLabel')}
 									</label>
 									<button
 										type="button"
 										onClick={addOption}
 										className="rounded-md bg-sky-600 px-2 py-1 text-sm font-medium text-white hover:bg-sky-700"
 									>
-										+ Add Option
+										{t('property.addOption')}
 									</button>
 								</div>
 							</div>
@@ -392,7 +390,9 @@ export default function PropertyForm({
 														)
 													}
 													required
-													placeholder={`Option ${index + 1}`}
+													placeholder={t('property.optionPlaceholder', {
+														number: index + 1,
+													})}
 													className="w-full border-0 px-4 py-2 focus:ring-0 focus:outline-none bg-transparent"
 												/>
 											</div>
@@ -423,7 +423,7 @@ export default function PropertyForm({
 						<div className="w-64">
 							<div className="mb-2">
 								<label className="block text-sm font-medium text-gray-700">
-									Default Value
+									{t('property.defaultValue')}
 								</label>
 							</div>
 							{renderDefaultValueInput()}
@@ -433,7 +433,7 @@ export default function PropertyForm({
 			) : (
 				<div>
 					<label className="block text-sm font-medium text-gray-700">
-						Default Value
+						{t('property.defaultValue')}
 					</label>
 					{renderDefaultValueInput()}
 				</div>
@@ -446,14 +446,14 @@ export default function PropertyForm({
 						onClick={onDelete}
 						className="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
 					>
-						Delete
+						{t('common.delete')}
 					</button>
 				)}
 				<Link
 					to=".."
 					className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
 				>
-					Cancel
+					{t('common.cancel')}
 				</Link>
 				<button
 					type="submit"

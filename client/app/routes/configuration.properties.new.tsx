@@ -1,5 +1,6 @@
 import { type ActionFunctionArgs, redirect } from '@remix-run/node'
 import { useActionData, useSubmit } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import type { PropertyFormData } from '~/components/PropertyForm'
 import PropertyForm, { PropertyFormMode } from '~/components/PropertyForm'
 import { Route, APIRoute } from '~/utility/Routes'
@@ -20,6 +21,7 @@ export async function action({ request }: ActionFunctionArgs) {
 }
 
 export default function NewProperty() {
+	const { t } = useTranslation()
 	const actionData = useActionData<ErrorResponse>()
 	const submit = useSubmit()
 
@@ -31,7 +33,7 @@ export default function NewProperty() {
 		<div>
 			<div className="mb-6">
 				<h2 className="text-2xl font-semibold text-gray-900">
-					New Property
+					{t('property.new')}
 				</h2>
 			</div>
 
@@ -39,7 +41,7 @@ export default function NewProperty() {
 				mode={PropertyFormMode.create}
 				onSubmit={handleSubmit}
 				error={actionData?.message}
-				submitLabel="Create Property"
+				submitLabel={t('common.create')}
 			/>
 		</div>
 	)
