@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { ProjectTestCasesOutletContext, TestCase } from '~/models/types'
 import { Table, type Column } from '~/components/Table'
 import { DateDisplay } from '~/components/DateDisplay'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyOptionValue } from '~/utility/propertyText'
 
 export default function TestCasesIndex() {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const { project, testCases, properties } =
 		useOutletContext<ProjectTestCasesOutletContext>()
 	const navigate = useNavigate()
@@ -36,7 +36,9 @@ export default function TestCasesIndex() {
 				const value = priorityConfig
 					? testCase.propertyValues[priorityConfig.propertyConfigurationID]
 					: undefined
-				return value ? translatePropertyText(t, value) : '-'
+				return value && priorityConfig
+					? localizedPropertyOptionValue(t, i18n.language, priorityConfig, value)
+					: '-'
 			},
 		},
 		{
@@ -46,7 +48,9 @@ export default function TestCasesIndex() {
 				const value = typeConfig
 					? testCase.propertyValues[typeConfig.propertyConfigurationID]
 					: undefined
-				return value ? translatePropertyText(t, value) : '-'
+				return value && typeConfig
+					? localizedPropertyOptionValue(t, i18n.language, typeConfig, value)
+					: '-'
 			},
 		},
 		{

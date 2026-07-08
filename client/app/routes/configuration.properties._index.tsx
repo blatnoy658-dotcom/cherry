@@ -7,10 +7,10 @@ import {
 } from '~/models/types'
 import { Table, type Column } from '~/components/Table'
 import { useNavigate } from '@remix-run/react'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyOptionValue, localizedPropertyTitle } from '~/utility/propertyText'
 
 export default function ConfigurationProperties() {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const { properties } = useOutletContext<PropertyConfigurationOutletContext>()
 	const navigate = useNavigate()
 
@@ -18,7 +18,7 @@ export default function ConfigurationProperties() {
 		{
 			header: t('common.title'),
 			key: 'title',
-			render: (property) => translatePropertyText(t, property.title),
+			render: (property) => localizedPropertyTitle(t, i18n.language, property),
 		},
 		{
 			header: t('testCase.type'),
@@ -31,7 +31,12 @@ export default function ConfigurationProperties() {
 			render: (property) => (
 				<span className="text-gray-500">
 					{property.defaultValue
-						? translatePropertyText(t, property.defaultValue)
+						? localizedPropertyOptionValue(
+								t,
+								i18n.language,
+								property,
+								property.defaultValue
+						  )
 						: '-'}
 				</span>
 			),

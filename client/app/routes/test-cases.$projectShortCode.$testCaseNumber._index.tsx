@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { TestCaseOutletContext } from '~/models/types'
 import { BackButton } from '~/components/BackButton'
 import { DateDisplay } from '~/components/DateDisplay'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyOptionValue, localizedPropertyTitle } from '~/utility/propertyText'
 
 export default function TestCaseDetails() {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const { project, testCase, propertyValues } =
 		useOutletContext<TestCaseOutletContext>()
 
@@ -67,14 +67,20 @@ export default function TestCaseDetails() {
 								}
 							>
 								<div className="text-sm font-medium text-gray-900">
-									{translatePropertyText(
+									{localizedPropertyTitle(
 										t,
-										propertyValue.propertyConfiguration.title
+										i18n.language,
+										propertyValue.propertyConfiguration
 									)}
 								</div>
 								<div className="mt-2 text-sm text-gray-700">
 									{propertyValue.value
-										? translatePropertyText(t, propertyValue.value)
+										? localizedPropertyOptionValue(
+												t,
+												i18n.language,
+												propertyValue.propertyConfiguration,
+												propertyValue.value
+										  )
 										: t('property.notSet')}
 								</div>
 							</div>

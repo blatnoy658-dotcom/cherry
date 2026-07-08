@@ -11,7 +11,7 @@ import { useRef, useEffect } from 'react'
 import { SelectDropdown } from './SelectDropdown'
 import { ErrorMessage } from './ErrorMessage'
 import { PropertyInput } from './PropertyInput'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyTitle } from '~/utility/propertyText'
 
 export enum TestCaseFormMode {
 	create,
@@ -37,7 +37,7 @@ export function TestCaseForm({
 	error,
 	onDelete,
 }: TestCaseFormProps) {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const [propertyValues, setPropertyValues] = useState<Record<string, string>>(
 		() => {
 			if (mode === TestCaseFormMode.create) {
@@ -134,7 +134,7 @@ export function TestCaseForm({
 					{properties.map((property) => (
 						<div key={property.propertyConfigurationID}>
 							<div className="text-sm font-medium text-gray-900">
-								{translatePropertyText(t, property.title)}
+								{localizedPropertyTitle(t, i18n.language, property)}
 							</div>
 							<PropertyInput
 								property={property}

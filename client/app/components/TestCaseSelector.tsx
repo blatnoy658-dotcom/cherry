@@ -9,7 +9,7 @@ import {
 import { SelectDropdown } from './SelectDropdown'
 import { Table, type Column } from './Table'
 import { Tools } from '~/utility/Tools'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyOptionValue, localizedPropertyTitle } from '~/utility/propertyText'
 import { Project } from '~/models/project'
 import { Checkbox } from './Checkbox'
 
@@ -34,7 +34,7 @@ export default function TestCaseSelector({
 	initialSelectedTestCases = [],
 	project,
 }: TestCaseSelectorProps) {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const [searchQuery, setSearchQuery] = useState('')
 	const [showFilters, setShowFilters] = useState(false)
 
@@ -194,7 +194,7 @@ export default function TestCaseSelector({
 										}
 									/>
 									<span className="ml-2 text-sm text-gray-700">
-										{translatePropertyText(t, option)}
+										{localizedPropertyOptionValue(t, i18n.language, property, option)}
 									</span>
 								</label>
 							)
@@ -278,7 +278,12 @@ export default function TestCaseSelector({
 				<SelectDropdown
 					value={t('testCase.selector.filter')}
 					options={availableProperties.map((prop) => prop.title)}
-					optionLabel={(title) => translatePropertyText(t, title)}
+					optionLabel={(title) => {
+						const prop = availableProperties.find((p) => p.title === title)
+						return prop
+							? localizedPropertyTitle(t, i18n.language, prop)
+							: title
+					}}
 					onChange={(title) => {
 						const property = availableProperties.find(
 							(p) => p.title === title
@@ -310,7 +315,7 @@ export default function TestCaseSelector({
 						>
 							<div className="flex items-center justify-between mb-2">
 								<label className="block text-sm font-medium text-gray-700">
-									{translatePropertyText(t, property.title)}
+									{localizedPropertyTitle(t, i18n.language, property)}
 								</label>
 								<button
 									type="button"

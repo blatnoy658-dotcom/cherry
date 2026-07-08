@@ -2,7 +2,7 @@ import { PropertyConfiguration, PropertyType } from '../models/types'
 import { SelectDropdown } from './SelectDropdown'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { translatePropertyText } from '~/utility/propertyText'
+import { localizedPropertyOptionValue, localizedPropertyTitle } from '~/utility/propertyText'
 
 interface PropertyInputProps {
 	property: PropertyConfiguration
@@ -17,7 +17,7 @@ export const PropertyInput = ({
 	onChange,
 	onUnset,
 }: PropertyInputProps) => {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	const notSetValue = t('property.notSet')
 	const [internalValue, setInternalValue] = useState<string | undefined>(
 		() => {
@@ -36,9 +36,10 @@ export const PropertyInput = ({
 		property.propertyType === PropertyType.singleSelectList
 			? t('property.selectAction')
 			: t('property.enterAction')
-	const placeholder = `${actionWord} ${translatePropertyText(
+	const placeholder = `${actionWord} ${localizedPropertyTitle(
 		t,
-		property.title
+		i18n.language,
+		property
 	)}${!property.isRequired ? ` (${t('property.optional')})` : ''}`
 
 	const handleChange = (newValue: string) => {
@@ -84,7 +85,9 @@ export const PropertyInput = ({
 					value={internalValue}
 					onChange={handleChange}
 					placeholder={placeholder}
-					optionLabel={(option) => translatePropertyText(t, option)}
+					optionLabel={(option) =>
+						localizedPropertyOptionValue(t, i18n.language, property, option)
+					}
 				/>
 			)
 		default:
