@@ -1,9 +1,11 @@
 import { Link, useNavigate, useOutletContext } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { ProjectTestCasesOutletContext, TestCase } from '~/models/types'
 import { Table, type Column } from '~/components/Table'
 import { DateDisplay } from '~/components/DateDisplay'
 
 export default function TestCasesIndex() {
+	const { t } = useTranslation()
 	const { project, testCases, properties } =
 		useOutletContext<ProjectTestCasesOutletContext>()
 	const navigate = useNavigate()
@@ -16,18 +18,18 @@ export default function TestCasesIndex() {
 
 	const columns: Column<TestCase>[] = [
 		{
-			header: 'ID',
+			header: t('testCase.id'),
 			key: 'testCaseNumber',
 			render: (testCase) =>
 				`${project.projectShortCode}-${testCase.testCaseNumber}`,
 		},
 		{
-			header: 'Title',
+			header: t('common.title'),
 			key: 'title',
 			render: (testCase) => testCase.title,
 		},
 		{
-			header: 'Priority',
+			header: t('testCase.priority'),
 			key: 'priority',
 			render: (testCase) =>
 				priorityConfig
@@ -37,7 +39,7 @@ export default function TestCasesIndex() {
 					: '-',
 		},
 		{
-			header: 'Type',
+			header: t('testCase.type'),
 			key: 'type',
 			render: (testCase) =>
 				typeConfig
@@ -46,7 +48,7 @@ export default function TestCasesIndex() {
 					: '-',
 		},
 		{
-			header: 'Created',
+			header: t('common.created'),
 			key: 'creationDate',
 			render: (testCase) => <DateDisplay date={testCase.creationDate} />,
 		},
@@ -55,12 +57,14 @@ export default function TestCasesIndex() {
 	return (
 		<div>
 			<div className="mb-6 flex items-center justify-between">
-				<h2 className="text-2xl font-semibold text-gray-900">Test Cases</h2>
+				<h2 className="text-2xl font-semibold text-gray-900">
+					{t('nav.testCases')}
+				</h2>
 				<Link
 					to="new"
 					className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 				>
-					New Test Case
+					{t('testCase.new')}
 				</Link>
 			</div>
 

@@ -5,6 +5,7 @@ import {
 	useOutletContext,
 	useSubmit,
 } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { APIRoute, Route } from '~/utility/Routes'
 import { TestCaseForm, TestCaseFormMode } from '~/components/TestCaseForm'
 import {
@@ -45,6 +46,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function EditTestCase() {
+	const { t } = useTranslation()
 	const navigate = useNavigate()
 	const submit = useSubmit()
 	const { testCase, properties } = useOutletContext<TestCaseOutletContext>()
@@ -64,7 +66,7 @@ export default function EditTestCase() {
 	}
 
 	async function handleDelete() {
-		if (confirm('Are you sure you want to delete this test case?')) {
+		if (confirm(t('testCase.confirmDelete'))) {
 			submit(
 				{ testCaseID: testCase.testCaseID },
 				{ method: 'DELETE', encType: 'application/json' }
@@ -76,7 +78,7 @@ export default function EditTestCase() {
 		<div>
 			<div className="mb-6">
 				<h2 className="text-2xl font-semibold text-gray-900">
-					Edit Test Case
+					{t('testCase.edit')}
 				</h2>
 			</div>
 

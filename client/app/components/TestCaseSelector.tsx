@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
 	PropertyType,
 	type PropertyConfiguration,
@@ -32,6 +33,7 @@ export default function TestCaseSelector({
 	initialSelectedTestCases = [],
 	project,
 }: TestCaseSelectorProps) {
+	const { t } = useTranslation()
 	const [searchQuery, setSearchQuery] = useState('')
 	const [showFilters, setShowFilters] = useState(false)
 
@@ -205,13 +207,13 @@ export default function TestCaseSelector({
 					<input
 						type="text"
 						className="block w-full rounded-md bg-gray-50 px-3 py-2 text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-						placeholder="Type filter..."
+						placeholder={t('testCase.selector.typeFilterPlaceholder')}
 						value={filterValue.type === 'text' ? filterValue.value : ''}
 						onChange={(e) => handleTextChange(propertyID, e.target.value)}
 					/>
 				)
 			default:
-				return <p>Unsupported property type</p>
+				return <p>{t('testCase.selector.unsupportedPropertyType')}</p>
 		}
 	}
 
@@ -228,12 +230,12 @@ export default function TestCaseSelector({
 				},
 			},
 			{
-				header: 'ID',
+				header: t('testCase.id'),
 				key: 'id',
 				render: (testCase) => Tools.testCaseDisplayCode(project, testCase),
 			},
 			{
-				header: 'Title',
+				header: t('common.title'),
 				key: 'title',
 				render: (testCase) => (
 					<div>
@@ -256,7 +258,9 @@ export default function TestCaseSelector({
 			{/* Selected Test Cases count */}
 			<div>
 				<h2 className="text-lg font-medium text-gray-900 mb-4">
-					Selected Test Cases: {selectedTestCaseIDs.size}
+					{t('testCase.selector.selectedCount', {
+						count: selectedTestCaseIDs.size,
+					})}
 				</h2>
 			</div>
 
@@ -264,14 +268,14 @@ export default function TestCaseSelector({
 			<div className="flex items-center gap-4">
 				<input
 					type="text"
-					placeholder="Search test cases..."
+					placeholder={t('testCase.selector.searchPlaceholder')}
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
 					className="rounded-md border border-gray-300 px-4 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
 				/>
 
 				<SelectDropdown
-					value="Filter"
+					value={t('testCase.selector.filter')}
 					options={availableProperties.map((prop) => prop.title)}
 					onChange={(title) => {
 						const property = availableProperties.find(
@@ -282,7 +286,9 @@ export default function TestCaseSelector({
 						}
 					}}
 					placeholder={
-						availableProperties.length === 0 ? 'No more properties' : ''
+						availableProperties.length === 0
+							? t('testCase.selector.noMoreProperties')
+							: ''
 					}
 				/>
 			</div>
@@ -309,7 +315,9 @@ export default function TestCaseSelector({
 									onClick={() => handleRemoveProperty(propertyID)}
 									className="text-gray-400 hover:text-gray-500"
 								>
-									<span className="sr-only">Remove filter</span>
+									<span className="sr-only">
+										{t('testCase.selector.removeFilter')}
+									</span>
 									<svg
 										className="h-5 w-5"
 										viewBox="0 0 20 20"
@@ -332,7 +340,9 @@ export default function TestCaseSelector({
 			{/* Filtered test cases */}
 			<div className="mb-6">
 				<h2 className="text-lg font-medium text-gray-900 mb-4">
-					Available Test Cases ({filteredTestCases.length})
+					{t('testCase.selector.availableCount', {
+						count: filteredTestCases.length,
+					})}
 				</h2>
 				<Table
 					tableRows={filteredTestCases.map((testCase) => ({
@@ -358,7 +368,7 @@ export default function TestCaseSelector({
 					}
 					className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
 				>
-					Done
+					{t('common.done')}
 				</button>
 			</div>
 		</div>

@@ -5,6 +5,7 @@ import {
 	useOutletContext,
 	useActionData,
 } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { APIRoute, Route } from '~/utility/Routes'
 import { TestCaseForm, TestCaseFormMode } from '~/components/TestCaseForm'
 import { ProjectTestCasesOutletContext, ErrorResponse } from '~/models/types'
@@ -28,6 +29,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function NewTestCase() {
+	const { t } = useTranslation()
 	const { properties } = useOutletContext<ProjectTestCasesOutletContext>()
 	const navigate = useNavigate()
 	const submit = useSubmit()
@@ -37,7 +39,7 @@ export default function NewTestCase() {
 		<div>
 			<div className="mb-6 flex items-center justify-between">
 				<h2 className="text-2xl font-semibold text-gray-900">
-					New Test Case
+					{t('testCase.new')}
 				</h2>
 			</div>
 			<div className="rounded-lg border-gray-200 bg-white">

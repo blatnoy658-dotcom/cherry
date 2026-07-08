@@ -1,8 +1,7 @@
 import { PropertyConfiguration, PropertyType } from '../models/types'
 import { SelectDropdown } from './SelectDropdown'
 import { useState } from 'react'
-
-const NOT_SET_VALUE = 'Not set'
+import { useTranslation } from 'react-i18next'
 
 interface PropertyInputProps {
 	property: PropertyConfiguration
@@ -17,6 +16,8 @@ export const PropertyInput = ({
 	onChange,
 	onUnset,
 }: PropertyInputProps) => {
+	const { t } = useTranslation()
+	const notSetValue = t('property.notSet')
 	const [internalValue, setInternalValue] = useState<string | undefined>(
 		() => {
 			if (
@@ -24,7 +25,7 @@ export const PropertyInput = ({
 				!property.isRequired &&
 				!initialValue
 			) {
-				return NOT_SET_VALUE
+				return notSetValue
 			}
 			return initialValue
 		}
@@ -32,15 +33,15 @@ export const PropertyInput = ({
 
 	const actionWord =
 		property.propertyType === PropertyType.singleSelectList
-			? 'Select'
-			: 'Enter'
+			? t('property.selectAction')
+			: t('property.enterAction')
 	const placeholder = `${actionWord} ${property.title}${
-		!property.isRequired ? ' (optional)' : ''
+		!property.isRequired ? ` (${t('property.optional')})` : ''
 	}`
 
 	const handleChange = (newValue: string) => {
 		setInternalValue(newValue)
-		if (newValue === NOT_SET_VALUE || newValue.trim() === '') {
+		if (newValue === notSetValue || newValue.trim() === '') {
 			onUnset()
 		} else {
 			onChange(newValue)
@@ -73,7 +74,7 @@ export const PropertyInput = ({
 
 			const options = property.isRequired
 				? property.selectOptions
-				: [NOT_SET_VALUE, ...property.selectOptions]
+				: [notSetValue, ...property.selectOptions]
 
 			return (
 				<SelectDropdown

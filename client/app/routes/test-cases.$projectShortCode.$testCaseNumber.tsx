@@ -1,4 +1,5 @@
 import { useParams, Outlet, useOutletContext } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import {
 	ProjectTestCasesOutletContext,
 	PropertyValue,
@@ -7,10 +8,11 @@ import {
 import { Tools } from '~/utility/Tools'
 
 export default function TestCaseDetailsRoot() {
+	const { t } = useTranslation()
 	const params = useParams()
 	const testCaseNumber = Number(params.testCaseNumber)
 	if (!testCaseNumber) {
-		return <p>No test case number found</p>
+		return <p>{t('testCase.numberNotFound')}</p>
 	}
 
 	const { project, testCases, properties } =
@@ -19,7 +21,7 @@ export default function TestCaseDetailsRoot() {
 		(testCase) => testCase.testCaseNumber === testCaseNumber
 	)
 	if (!testCase) {
-		return <p>Test case not found</p>
+		return <p>{t('testCase.notFound')}</p>
 	}
 
 	const propertyValues: PropertyValue[] = Tools.mapTestCaseProperties(

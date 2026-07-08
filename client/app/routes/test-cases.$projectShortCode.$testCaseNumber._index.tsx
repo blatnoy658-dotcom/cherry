@@ -1,9 +1,11 @@
 import { Link, useOutletContext } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { TestCaseOutletContext } from '~/models/types'
 import { BackButton } from '~/components/BackButton'
 import { DateDisplay } from '~/components/DateDisplay'
 
 export default function TestCaseDetails() {
+	const { t } = useTranslation()
 	const { project, testCase, propertyValues } =
 		useOutletContext<TestCaseOutletContext>()
 
@@ -15,7 +17,7 @@ export default function TestCaseDetails() {
 					to="edit"
 					className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 				>
-					Edit Test Case
+					{t('testCase.edit')}
 				</Link>
 			</div>
 			<div className="mb-4">
@@ -33,7 +35,7 @@ export default function TestCaseDetails() {
 				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
 					<div>
 						<label className="block text-base font-semibold text-gray-700">
-							Created
+							{t('common.created')}
 						</label>
 						<DateDisplay
 							date={testCase.creationDate}
@@ -43,17 +45,17 @@ export default function TestCaseDetails() {
 
 					<div>
 						<label className="block text-base font-semibold text-gray-700">
-							Description
+							{t('common.description')}
 						</label>
 						<div className="mt-1 text-sm text-gray-700">
-							{testCase.description || 'No description provided'}
+							{testCase.description || t('testCase.noDescription')}
 						</div>
 					</div>
 				</div>
 
 				<div>
 					<h3 className="text-xl font-semibold text-gray-900 mb-2">
-						Properties
+						{t('testCase.properties')}
 					</h3>
 					<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 						{propertyValues.map((propertyValue) => (
@@ -67,7 +69,7 @@ export default function TestCaseDetails() {
 									{propertyValue.propertyConfiguration.title}
 								</div>
 								<div className="mt-2 text-sm text-gray-700">
-									{propertyValue.value || 'Not set'}
+									{propertyValue.value || t('property.notSet')}
 								</div>
 							</div>
 						))}
@@ -76,10 +78,10 @@ export default function TestCaseDetails() {
 
 				<div>
 					<h3 className="text-xl font-semibold text-gray-900 mb-2">
-						Test Instructions
+						{t('testCase.testInstructions')}
 					</h3>
 					<div className="mt-1 text-sm text-gray-700 whitespace-pre-wrap">
-						{testCase.testInstructions || 'No test instructions provided'}
+						{testCase.testInstructions || t('testCase.noTestInstructions')}
 					</div>
 				</div>
 			</div>
