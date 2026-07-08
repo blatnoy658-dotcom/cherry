@@ -1,5 +1,6 @@
 import { Link } from '@remix-run/react'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export function ExportModal({
 	isOpen,
@@ -8,18 +9,18 @@ export function ExportModal({
 	isOpen: boolean
 	onClose: () => void
 }) {
+	const { t } = useTranslation()
 	const exportOptions = [
 		{
 			value: 'PLAN',
-			label: 'Test Plan',
-			description:
-				'Export a detailed plan including all test cases from this test run',
+			label: t('export.planLabel'),
+			description: t('export.planDescription'),
 			exportPath: 'export?type=PLAN',
 		},
 		{
 			value: 'RESULTS',
-			label: 'Test Results',
-			description: 'Export results and outcomes of this test run',
+			label: t('export.resultsLabel'),
+			description: t('export.resultsDescription'),
 			exportPath: 'export?type=RESULTS',
 		},
 	]
@@ -30,7 +31,7 @@ export function ExportModal({
 	return (
 		<div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
 			<div className="bg-white p-6 rounded-lg shadow-xl">
-				<h2 className="text-xl font-semibold mb-4">Export Options</h2>
+				<h2 className="text-xl font-semibold mb-4">{t('export.title')}</h2>
 				<div className="space-y-3">
 					{exportOptions.map((option, index) => (
 						<button
@@ -61,13 +62,13 @@ export function ExportModal({
 						onClick={onClose}
 						className="flex-1 px-4 py-2 text-center bg-sky-600 text-white rounded-md hover:bg-sky-700"
 					>
-						Export
+						{t('export.export')}
 					</Link>
 					<button
 						onClick={onClose}
 						className="flex-1 px-4 py-2 text-gray-600 border rounded-md hover:bg-gray-100"
 					>
-						Cancel
+						{t('common.cancel')}
 					</button>
 				</div>
 			</div>

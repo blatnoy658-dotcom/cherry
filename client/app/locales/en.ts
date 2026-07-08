@@ -73,6 +73,26 @@ const en: typeof ru = {
 			ABORT: 'Aborted',
 			COMPLETE: 'Complete',
 		},
+		new: 'Create Test Run',
+		selectTestCases: 'Select Test Cases',
+		noTestCasesSelected: 'No test cases selected',
+		changeSelection: 'Change Selection',
+		notFound: 'Test run not found',
+		testCaseRunNotFound: 'Test case run not found',
+		edit: 'Edit Test Run',
+		titleRequired: 'Title is required',
+		deleteConfirm:
+			'Are you sure you want to delete this test run? This action cannot be undone.',
+		deleteAction: 'Delete test run',
+		abortAction: 'Abort test run',
+		resumeAction: 'Resume test run',
+		settingsLabel: 'Test Run Settings',
+		view: 'View',
+		testCaseRunDetails: 'Test Case Run Details',
+		details: 'Details',
+		testCaseNumber: 'Test Case Number',
+		notes: 'Notes',
+		notesPlaceholder: 'Enter any notes or observations about this test case run',
 	},
 	testCaseRun: {
 		status: {
@@ -81,6 +101,15 @@ const en: typeof ru = {
 			FAIL: 'Failed',
 			SKIP: 'Skipped',
 		},
+	},
+	export: {
+		title: 'Export Options',
+		planLabel: 'Test Plan',
+		planDescription:
+			'Export a detailed plan including all test cases from this test run',
+		resultsLabel: 'Test Results',
+		resultsDescription: 'Export results and outcomes of this test run',
+		export: 'Export',
 	},
 }
 

@@ -6,6 +6,7 @@ import {
 	useFetcher,
 	Link,
 } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { Route, APIRoute } from '~/utility/Routes'
 import { ProjectTestCaseRunsOutletContext, TestRunStatus } from '~/models/types'
 import type { UpdateTestRun } from '~/models/types'
@@ -47,6 +48,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function TestRunDetails() {
+	const { t } = useTranslation()
 	const [showExportModal, setShowExportModal] = useState(false)
 	const { project, testRun, testCaseRuns } =
 		useOutletContext<ProjectTestCaseRunsOutletContext>()
@@ -56,13 +58,9 @@ export default function TestRunDetails() {
 
 	const menuItems: ActionMenuItem[] = (() => {
 		const deleteItem: ActionMenuItem = {
-			label: 'Delete test run',
+			label: t('testRun.deleteAction'),
 			action: () => {
-				if (
-					window.confirm(
-						'Are you sure you want to delete this test run? This action cannot be undone.'
-					)
-				) {
+				if (window.confirm(t('testRun.deleteConfirm'))) {
 					submit(
 						{ intent: 'delete', testRunID: testRun.testRunID },
 						{
@@ -76,14 +74,14 @@ export default function TestRunDetails() {
 		}
 
 		const editItem: ActionMenuItem = {
-			label: 'Edit test run',
+			label: t('testRun.edit'),
 			action: () => {
 				navigate('edit')
 			},
 		}
 
 		const exportItem: ActionMenuItem = {
-			label: 'Export options',
+			label: t('export.title'),
 			action: () => setShowExportModal(true),
 		}
 
@@ -92,7 +90,7 @@ export default function TestRunDetails() {
 			case TestRunStatus.inProgress:
 				return [
 					{
-						label: 'Abort test run',
+						label: t('testRun.abortAction'),
 						action: () => {
 							const testRunUpdate: UpdateTestRun = {
 								title: testRun.title,
@@ -120,7 +118,7 @@ export default function TestRunDetails() {
 			case TestRunStatus.abort:
 				return [
 					{
-						label: 'Resume test run',
+						label: t('testRun.resumeAction'),
 						action: () => {
 							const testRunUpdate: UpdateTestRun = {
 								title: testRun.title,
@@ -154,25 +152,25 @@ export default function TestRunDetails() {
 
 	const columns: Column<TestCaseRun>[] = [
 		{
-			header: 'ID',
+			header: t('testCase.id'),
 			key: 'id',
 			render: (testCaseRun) =>
 				Tools.testCaseDisplayCode(project, testCaseRun.testCase),
 		},
 		{
-			header: 'Title',
+			header: t('common.title'),
 			key: 'title',
 			render: (testCaseRun) => testCaseRun.title,
 		},
 		{
-			header: 'Status',
+			header: t('common.status'),
 			key: 'status',
 			render: (testCaseRun) => (
 				<TestCaseRunStatusBadge status={testCaseRun.status} />
 			),
 		},
 		{
-			header: 'Created',
+			header: t('common.created'),
 			key: 'created',
 			render: (testCaseRun) => (
 				<DateDisplay date={testCaseRun.creationDate} />
@@ -193,24 +191,26 @@ export default function TestRunDetails() {
 					<div className="mt-4 grid grid-cols-2 gap-4">
 						<div>
 							<h3 className="text-lg font-medium text-gray-900 mb-1">
-								Status
+								{t('common.status')}
 							</h3>
 							<TestRunStatusBadge status={testRun.status} />
 						</div>
 						<div>
 							<h3 className="text-lg font-medium text-gray-900 mb-1">
-								Description
+								{t('common.description')}
 							</h3>
 							<p className="text-gray-700 mb-4">
-								{testRun.description || 'No description provided'}
+								{testRun.description || t('testCase.noDescription')}
 							</p>
 						</div>
 					</div>
 				</div>
-				<ActionMenu items={menuItems} label="Test Run Settings" />
+				<ActionMenu items={menuItems} label={t('testRun.settingsLabel')} />
 			</div>
 
-			<h3 className="text-lg font-medium text-gray-900 mb-4">Test Cases</h3>
+			<h3 className="text-lg font-medium text-gray-900 mb-4">
+				{t('nav.testCases')}
+			</h3>
 			<Table
 				tableRows={testCaseRuns.map((testCaseRun) => ({
 					id: testCaseRun.testCaseRunID,

@@ -5,6 +5,7 @@ import {
 	useOutletContext,
 	useSubmit,
 } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { Route, APIRoute } from '~/utility/Routes'
 import type {
 	ProjectTestCaseRunsOutletContext,
@@ -32,6 +33,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function EditTestRun() {
+	const { t } = useTranslation()
 	const { testRun } = useOutletContext<ProjectTestCaseRunsOutletContext>()
 
 	const navigate = useNavigate()
@@ -45,7 +47,7 @@ export default function EditTestRun() {
 		const description = formData.get('description')
 
 		if (!title) {
-			setError('Title is required')
+			setError(t('testRun.titleRequired'))
 			return
 		}
 
@@ -71,7 +73,7 @@ export default function EditTestRun() {
 		<div className="p-6">
 			<div className="mb-6">
 				<h1 className="text-2xl font-semibold text-gray-900">
-					Edit Test Run
+					{t('testRun.edit')}
 				</h1>
 			</div>
 
@@ -93,7 +95,7 @@ export default function EditTestRun() {
 						htmlFor="title"
 						className="block text-sm font-medium text-gray-700"
 					>
-						Title
+						{t('common.title')}
 					</label>
 					<input
 						type="text"
@@ -110,7 +112,7 @@ export default function EditTestRun() {
 						htmlFor="description"
 						className="block text-sm font-medium text-gray-700"
 					>
-						Description
+						{t('common.description')}
 					</label>
 					<textarea
 						name="description"
@@ -127,13 +129,13 @@ export default function EditTestRun() {
 						onClick={() => navigate('..')}
 						className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
 					>
-						Cancel
+						{t('common.cancel')}
 					</button>
 					<button
 						type="submit"
 						className="rounded-md border border-transparent bg-sky-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
 					>
-						Save Changes
+						{t('common.save')}
 					</button>
 				</div>
 			</Form>

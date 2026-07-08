@@ -10,6 +10,7 @@ import {
 } from '@remix-run/react'
 import { APIRoute } from '~/utility/Routes'
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type {
 	ErrorResponse,
 	FetchResponse,
@@ -66,6 +67,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
 }
 
 export default function NewTestRun() {
+	const { t } = useTranslation()
 	const navigate = useNavigate()
 	const { properties, testCases } = useLoaderData<typeof loader>()
 	const { project } = useOutletContext<ProjectTestRunsOutletContext>()
@@ -105,8 +107,8 @@ export default function NewTestRun() {
 			<div>
 				<h1 className="text-2xl font-semibold text-gray-900">
 					{showTestCaseSelector
-						? 'Select Test Cases'
-						: 'Create New Test Run'}
+						? t('testRun.selectTestCases')
+						: t('testRun.new')}
 				</h1>
 			</div>
 
@@ -134,7 +136,7 @@ export default function NewTestRun() {
 									htmlFor="title"
 									className="block text-sm font-medium text-gray-700"
 								>
-									Title
+									{t('common.title')}
 								</label>
 								<input
 									type="text"
@@ -151,7 +153,7 @@ export default function NewTestRun() {
 									htmlFor="description"
 									className="block text-sm font-medium text-gray-700"
 								>
-									Description
+									{t('common.description')}
 								</label>
 								<textarea
 									name="description"
@@ -165,13 +167,15 @@ export default function NewTestRun() {
 
 					<div className="space-y-3">
 						<label className="block text-sm font-medium text-gray-700">
-							Test Cases
+							{t('nav.testCases')}
 						</label>
 						<div className="flex items-center gap-3">
 							<div className="text-sm text-gray-500">
 								{selectedTestCases.length > 0
-									? `${selectedTestCases.length} test cases selected`
-									: 'No test cases selected'}
+									? t('testCase.selector.selectedCount', {
+											count: selectedTestCases.length,
+									  })
+									: t('testRun.noTestCasesSelected')}
 							</div>
 						</div>
 						<button
@@ -179,7 +183,7 @@ export default function NewTestRun() {
 							onClick={() => setShowTestCaseSelector(true)}
 							className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700"
 						>
-							Change Selection
+							{t('testRun.changeSelection')}
 						</button>
 					</div>
 
@@ -189,13 +193,13 @@ export default function NewTestRun() {
 							onClick={() => navigate(-1)}
 							className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
 						>
-							Cancel
+							{t('common.cancel')}
 						</button>
 						<button
 							type="submit"
 							className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-400"
 						>
-							Create Test Run
+							{t('testRun.new')}
 						</button>
 					</div>
 				</Form>

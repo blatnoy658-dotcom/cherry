@@ -1,5 +1,6 @@
 import { type LoaderFunctionArgs } from '@remix-run/node'
 import { useLoaderData, Outlet, useOutletContext } from '@remix-run/react'
+import { useTranslation } from 'react-i18next'
 import { APIRoute } from '~/utility/Routes'
 import type {
 	FetchResponse,
@@ -26,6 +27,7 @@ export async function loader({ params }: LoaderFunctionArgs) {
 }
 
 export default function TestRunsIndex() {
+	const { t } = useTranslation()
 	const { testRunNumber, testCaseRuns } = useLoaderData<typeof loader>()
 	const { project, testRuns } =
 		useOutletContext<ProjectTestRunsOutletContext>()
@@ -33,7 +35,7 @@ export default function TestRunsIndex() {
 		(testRun) => testRun.testRunNumber === testRunNumber
 	)
 	if (!testRun) {
-		return <p>Test run not found</p>
+		return <p>{t('testRun.notFound')}</p>
 	}
 
 	const outletContext: ProjectTestCaseRunsOutletContext = {
